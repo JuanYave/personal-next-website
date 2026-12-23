@@ -1,0 +1,46 @@
+---
+title: "De las presiones del monolito a los límites entre servicios"
+summary: "Cómo dirigí la transición del backend hacia servicios con límites claros sin convertir la plataforma en un sistema distribuido por accidente."
+publishedAt: "2025-11-15"
+language: "es"
+tags:
+  - microservices
+  - architecture
+  - leadership
+featured: true
+slug: "monolith-to-services-playbook"
+---
+
+## Contexto
+
+En Yave, el backend se había convertido en un monolito muy valioso. Nos permitía avanzar rápido y estaba estrechamente ligado al negocio. La dificultad surgió cuando algunos dominios empezaron a evolucionar a ritmos muy distintos y el equipo necesitó responsabilidades más claras para mantener el ritmo de entrega.
+
+## Problema
+
+La plataforma facilitaba las entregas entre equipos, pero también concentraba el riesgo de cada lanzamiento. Un cambio en un flujo crítico podía repercutir en áreas sin relación aparente y el modelo operativo no aclaraba dónde terminaba la responsabilidad de cada equipo.
+
+## Restricciones
+
+- No podíamos detener las entregas previstas para reescribir la plataforma durante meses.
+- El negocio dependía de la estabilidad de los flujos de los clientes, así que había poco margen para fallos.
+- La experiencia del equipo variaba según el dominio. La arquitectura debía permitir una adopción gradual.
+
+## Decisiones
+
+Abordé la migración como una decisión de organización y producto además de técnica. Primero identificamos los dominios que más necesitaban autonomía, definimos contratos más claros y los extrajimos por etapas.
+
+Acompañamos la transición con mejoras de infraestructura: Docker para mantener la consistencia, Terraform para reproducir los entornos y mayor observabilidad antes y durante la extracción.
+
+## Ventajas y límites
+
+Separar los servicios aclaró las responsabilidades y permitió desplegarlos con mayor independencia. También aumentó el número de componentes que debíamos operar. Necesitábamos contratos de API más explícitos y más instrumentación.
+
+La decisión clave era cuánto avanzar frente a cuánta certeza necesitábamos. Elegimos una migración lenta y predecible porque preservar la confianza en la plataforma importaba más que protagonizar una gran reescritura.
+
+## Resultado
+
+El backend permitió repartir mejor las responsabilidades, reducir el acoplamiento en los dominios con mayor presión y facilitar el crecimiento futuro. Ganamos confianza en las entregas sin alterar el ritmo previsto.
+
+## Qué haría diferente
+
+Formalizaría antes la lista de requisitos para extraer un servicio. Los equipos necesitan acordar cuándo un dominio está listo para salir del monolito, en especial en cuanto a observabilidad, responsabilidad sobre los despliegues y límites de los datos.

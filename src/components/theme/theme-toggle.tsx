@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
+import { useLanguage } from "../language/language-provider";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { Theme, useTheme } from "./theme-provider";
 
@@ -24,25 +25,12 @@ function isActiveOption(option: Theme, current: Theme): boolean {
 }
 
 export default function ThemeToggle(): ReactElement {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // Announce the browser's resolved theme only after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
-
-  const announceLabel = mounted
-    ? theme === "system"
-      ? `Tema aplicado: según sistema (${resolvedTheme})`
-      : `Tema aplicado: ${theme}`
-    : "Tema aplicado: según sistema";
-
+  const {theme, setTheme} = useTheme();
+  const es = useLanguage().language === "es";
   return (
     <div
-      role="radiogroup"
-      aria-label="Cambiar tema"
+      role="group"
+      aria-label={es ? "Cambiar tema" : "Change theme"}
       className="theme-toggle inline-flex items-center gap-1 rounded-full px-1 py-1 text-xs font-medium"
     >
       {OPTIONS.map(({ value, label, icon: Icon }, index) => {
@@ -53,21 +41,20 @@ export default function ThemeToggle(): ReactElement {
           <Fragment key={value}>
             <button
               type="button"
-              role="radio"
-              aria-checked={active}
-              title={`Preferencia de tema: ${label}`}
+              aria-pressed={active}
+              aria-label={es ? ["Claro","Oscuro","Sistema"][index] : label}
               onClick={() => setTheme(value)}
               data-active={active}
               className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors"
             >
               <Icon className="h-4 w-4" aria-hidden />
-              <span className="hidden whitespace-nowrap sm:inline">{label}</span>
+              <span className="hidden whitespace-nowrap sm:inline lg:hidden">{es ? ["Claro","Oscuro","Sistema"][index] : label}</span>
             </button>
             {!isLast ? <span className="h-4 w-px bg-white/10" aria-hidden /> : null}
           </Fragment>
         );
       })}
-      <span className="sr-only">{announceLabel}</span>
+
     </div>
   );
 }

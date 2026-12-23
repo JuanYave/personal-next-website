@@ -1,0 +1,41 @@
+---
+title: "Who Gets to Speak for Someone Else in Slack?"
+summary: "Two systems could deliver a message. Bringing them together meant separating the person requesting a post from the identity readers would see."
+publishedAt: "2026-06-15"
+language: "en"
+tags: ["slack","architecture","authorization"]
+featured: true
+slug: "delegated-slack-messaging"
+---
+
+## Context
+
+At Salesforce I worked on a Python platform that sent messages through Slack bots. A separate legacy system handled a related task: letting someone publish a message on another person's behalf.
+
+## Problem
+
+Consider a teammate preparing an announcement for their lead. The teammate initiates the request, the lead decides whether to grant permission, and readers see the lead as the sender. A single field called `user` would be ambiguous before the message even left the application.
+
+## Constraints
+
+The team already had an approvals system. The lead also needed to authorize access through Slack. Those steps answered different questions. Did the lead agree to delegate posting? Had they completed the Slack authorization needed to make that possible?
+
+## Decisions Made
+
+I migrated the legacy messaging functionality into the bot platform. I also planned a change to the data model, moving from a bot-specific record to a more general **persona** representing the identity a message comes from.
+
+I researched Slack workflow steps and built a small supporting app that connected them to our approvals system. A teammate could request permission in Slack. The lead received the request and completed authorization through Slack before the teammate could publish on their behalf.
+
+## Tradeoffs
+
+A common delivery path removed duplicate functionality, but a common sender model can hide meaningful differences. A bot can represent a service. A person's identity carries an expectation of consent. The design still needs to distinguish who requested access, who granted it and who appears as the author.
+
+## Outcome
+
+Most customers of the legacy app have already joined the new platform. Moving delegated messaging there made it possible to retire the old app, simplify maintenance and build new features in one place.
+
+The broader persona migration remained at the design stage.
+
+## What I’d Do Differently
+
+I’d start the design review with a revocation scenario. Suppose a lead withdraws permission after a teammate schedules an announcement. Should the message still go out? I’d ask the team to decide when permission must be checked and what explanation the teammate should see if delivery stops.

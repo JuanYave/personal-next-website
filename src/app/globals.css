@@ -8,11 +8,12 @@
   --sidebar-header-text: #fff;
   --main-bg: #fff;
   --text-primary: #292929;
-  --text-secondary: #666;
-  --text-muted: #999;
+  --text-secondary: #505050;
+  --text-muted: #626262;
   --accent: #8E4D57;
   --accent-hover: #753f47;
   --accent-foreground: #fff;
+  --accent-soft: rgba(142, 77, 87, 0.09);
   --border: #e8e8e8;
   --shadow: rgba(0, 0, 0, 0.08);
 }
@@ -25,11 +26,12 @@
   --sidebar-header-text: #fff;
   --main-bg: #fff;
   --text-primary: #292929;
-  --text-secondary: #666;
-  --text-muted: #999;
+  --text-secondary: #505050;
+  --text-muted: #626262;
   --accent: #8E4D57;
   --accent-hover: #753f47;
   --accent-foreground: #fff;
+  --accent-soft: rgba(142, 77, 87, 0.09);
   --border: #e8e8e8;
   --shadow: rgba(0, 0, 0, 0.08);
 }
@@ -42,11 +44,12 @@
   --sidebar-header-text: #e5e5e5;
   --main-bg: #242424;
   --text-primary: #e5e5e5;
-  --text-secondary: #a3a3a3;
-  --text-muted: #737373;
-  --accent: #8E4D57;
-  --accent-hover: #753f47;
-  --accent-foreground: #fff;
+  --text-secondary: #cecece;
+  --text-muted: #b4b4b4;
+  --accent: #f1abb7;
+  --accent-hover: #ffd4dc;
+  --accent-foreground: #242424;
+  --accent-soft: rgba(142, 77, 87, 0.18);
   --border: #3a3a3a;
   --shadow: rgba(0, 0, 0, 0.3);
 }
@@ -59,9 +62,24 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  font-size: 15px;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
+
+body { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.action {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: .65rem 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.action.primary { background: var(--accent); color: var(--accent-foreground); }
+.action:hover, nav a:hover { text-decoration: underline; }
+.article-body pre code { color: white; }
+.article-body h2 { scroll-margin-top: 1rem; }
+.theme-toggle button[aria-pressed=true] { background: var(--accent-soft); text-decoration: underline; }
 
 ::selection {
   background: rgba(84, 186, 78, 0.3);
@@ -138,3 +156,42 @@ section {
   background-color: var(--border);
   color: var(--text-secondary);
 }
+
+.article-body > :first-child {
+  margin-top: 0;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.25rem;
+}
+
+.article-body li::marker {
+  color: var(--accent);
+}
+
+.article-body pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.article-body blockquote p:first-child {
+  margin-top: 0;
+}
+
+.article-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+@theme inline {
+  --color-border: var(--border);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+}
+
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+
+/* Avoid fading through low-contrast colors when the theme changes. */
+a.transition-colors, button.transition-colors, button.transition { transition-property: transform, box-shadow; }

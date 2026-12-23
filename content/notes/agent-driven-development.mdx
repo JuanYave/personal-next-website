@@ -1,0 +1,23 @@
+---
+title: "Agent-driven development: who checks the requirements?"
+summary: "How I explored a main chat and three worker threads, then used the pattern at RISFest."
+language: "en"
+tags: ["ai", "workflow"]
+researchPeriod: "early November"
+featured: false
+slug: "agent-driven-development"
+---
+
+## From requirements to output
+
+In early November, I researched a pattern for agent-driven development. The main chat coordinates the work. Each worker thread has a specific responsibility.
+
+- The **coder** writes the code.
+- The **reviewer** checks the quality of the implementation.
+- The **judge** compares the result with the original requirements.
+
+The main chat and the worker threads iterate from the initial requirements to the final output, revising the code as needed.
+
+## Trying it at RISFest
+
+In early December, I used this pattern at RISFest. It worked very well for me.

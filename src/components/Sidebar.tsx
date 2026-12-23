@@ -35,7 +35,7 @@ export default function Sidebar(): ReactElement {
       </div>
 
       {/* Navigation */}
-      <nav className="mb-8 space-y-1 px-6 pt-6 lg:px-8">
+      <nav className="mb-5 grid grid-cols-2 lg:block px-6 pt-6 lg:px-8">
         {t.navLinks.map(({ href, label }) => (
           <a
             key={href}
@@ -48,10 +48,10 @@ export default function Sidebar(): ReactElement {
       </nav>
 
       {/* Contact Info */}
-      <div className="mb-8 space-y-3 border-t border-border px-6 pt-6 lg:px-8">
-        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">
+      <div className="mb-5 space-y-3 border-t border-border px-6 pt-6 lg:px-8">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">
           {t.hero.location}
-        </h3>
+        </h2>
         
         <div className="space-y-3 text-sm">
           <div className="flex items-start gap-3">
@@ -105,7 +105,7 @@ export default function Sidebar(): ReactElement {
       </div>
 
       {/* Settings */}
-      <div className="flex gap-3 border-t border-border px-6 pt-6 lg:flex-col lg:px-8">
+      <div className="flex flex-wrap gap-3 border-t border-border px-6 pt-6 lg:flex-col lg:px-8">
         <LanguageToggle />
         <ThemeToggle />
       </div>

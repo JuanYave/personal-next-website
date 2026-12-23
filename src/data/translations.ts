@@ -7,20 +7,20 @@ import type { LocalizedContent } from "@/types/translations";
 export const translations: LocalizedContent = {
   es: {
     hero: {
-      subtitle: "Senior Software Engineer · Tech Lead",
+      subtitle: "Ingeniero de software sénior · Backend",
       location: "Ubicación",
     },
     about: {
       title: "Sobre mí",
       content: [
-        "Ingeniero de Software (Software Engineer) con más de 12 años de experiencia en desarrollo backend, arquitectura de software y liderazgo técnico. Éxito comprobado diseñando REST APIs (Application Programming Interfaces) escalables, desarrollando lógica de negocio e impulsando mejoras de calidad usando Python (Django, FastAPI), Java y AWS (Amazon Web Services).",
-        "Reconocido por fomentar equipos colaborativos de alto desempeño y entregar software de alta calidad. Especializado en arquitectura de microservicios, con conocimientos de Cloud Computing, DevOps, CI/CD (Continuous Integration/Continuous Deployment), y desarrollo backend full-stack. He liderado transformaciones de monolitos a microservicios, implementado Infrastructure as Code (IaC) con Terraform y Docker, y agregado observabilidad en entornos de misión crítica.",
+        "Soy ingeniero backend con más de 12 años de experiencia en el desarrollo de APIs y sistemas distribuidos con Python, Java y AWS. En Salesforce desarrollo herramientas de comunicación interna y sistemas de aprobación basados en eventos. Conecto Slack con aplicaciones empresariales mediante APIs REST, colas de mensajes y MuleSoft.",
+        "Antes lideré a un equipo de ocho personas en la migración de un monolito de Django a microservicios. Implementé infraestructura como código con Terraform, incorporé observabilidad en producción y capacité al equipo en el uso de IA para pruebas y revisión de código.",
       ],
     },
     sections: {
       experience: "Experiencia",
       skills: "Habilidades clave",
-      education: "Formación & Certificaciones",
+      education: "Formación y certificaciones",
       certifications: "Certificaciones",
       languages: "Idiomas",
     },
@@ -33,42 +33,48 @@ export const translations: LocalizedContent = {
     experiences: [
       {
         company: "Salesforce",
-        role: "Senior Software Engineer",
+        role: "Ingeniero de software sénior",
         period: "enero 2026 - Presente",
         location: "Ciudad de México",
         website: "salesforce.com",
         achievements: [
-          "Desarrollo herramientas alineadas con los objetivos y necesidades del equipo.",
+          "Migré el envío delegado a la plataforma de bots de Slack en Python. La mayoría de los clientes de la aplicación anterior ya se incorporó a la nueva plataforma.",
+          "Integré los flujos de trabajo de Slack con el sistema interno de aprobaciones para que los responsables de equipo pudieran autorizar a otras personas a publicar en su nombre.",
+          "Implementé la carga histórica y la actualización periódica de métricas de canales de Slack en Amazon Aurora, con vistas materializadas de SQL que se actualizaban tras cada carga incremental.",
+          "Desarrollé una API REST protegida con una clave de acceso que permitió iniciar aprobaciones fuera de Slack durante el piloto, reutilizando las colas de mensajes existentes.",
+          "Incorporé dos tipos de aprobación de Workday mediante MuleSoft, uno para cambios de responsable y otro para gestión de usuarios.",
+          "Entregué unas 14 mejoras pequeñas en un mes como parte del equipo de mantenimiento y estabilidad, usando desarrollo asistido por IA.",
+          "Implementé componentes de Slack Block Kit para revisar etiquetas sugeridas por IA en transacciones bancarias. El equipo completó el prototipo en cinco días.",
         ],
       },
       {
         company: "Yave",
-        role: "Tech Lead",
+        role: "Líder técnico",
         period: "mayo 2022 - diciembre 2025",
         location: "Ciudad de México",
         website: "yave.mx",
         achievements: [
           "Gestioné un equipo técnico de 8 personas en desarrollo backend y arquitectura de software.",
-          "Lideré análisis de requerimientos y ejecución de roadmap en JIRA, siempre alineado con el equipo de Producto.",
+          "Dirigí el análisis de requisitos y la ejecución del plan de trabajo en JIRA, siempre alineado con el equipo de Producto.",
           "Estandaricé prácticas de desarrollo e implementé metodologías ágiles (Scrum, Kanban), logrando una mejora del 50% en tasas de completitud de tareas.",
-          "Lideré exitosamente la migración de arquitectura monolítica a microservicios, integrando Infrastructure as Code (IaC) (Terraform, Docker) y herramientas de observabilidad (Sentry, Honeycomb).",
-          "Desarrollé soluciones backend por medio de REST APIs y lógica de negocio en Python (Django, FastAPI).",
-          "Implementé estrategias de optimización, caching y performance tuning para maximizar el rendimiento.",
-          "Recientemente entrené al equipo para aprovechar LLMs (Large Language Models) como ChatGPT y Claude para mejorar la productividad, calidad de código, cobertura de pruebas y procesos de code review.",
+          "Lideré exitosamente la migración de arquitectura monolítica a microservicios, integrando infraestructura como código (IaC) (Terraform, Docker) y herramientas de observabilidad (Sentry, Honeycomb).",
+          "Desarrollé soluciones backend por medio de API REST y lógica de negocio en Python (Django, FastAPI).",
+          "Optimicé el rendimiento mediante ajustes y estrategias de caché.",
+          "Capacité al equipo para usar modelos de lenguaje (LLM) como ChatGPT y Claude para mejorar la productividad, calidad de código, cobertura de pruebas y procesos de revisión de código.",
           "Liderazgo técnico enfocado en calidad, productividad y trabajo en equipo efectivo.",
         ],
       },
       {
         company: "Yave",
-        role: "Senior Backend Engineer | Squad Leader",
+        role: "Ingeniero de backend sénior | Líder de equipo",
         period: "septiembre 2017 - mayo 2022",
         location: "Ciudad de México",
         website: "yave.mx",
         achievements: [
           "Diseñé y desarrollé la plataforma principal de backend en Python (Django).",
-          "Integré y administré CRM (Customer Relationship Management) Salesforce, sincronizando datos entre la base de datos SQL (PostgreSQL) y Salesforce mediante REST APIs.",
-          "Entregué iteraciones de backend críticas asegurando satisfacción de clientes internos y cumplimiento de plazos de roadmap.",
-          "Coordiné alcance con Product Owner y validación continua con usuarios clave.",
+          "Integré y administré el CRM de Salesforce, sincronizando datos entre la base de datos SQL (PostgreSQL) y Salesforce mediante API REST.",
+          "Entregué iteraciones de backend críticas asegurando satisfacción de clientes internos y cumplimiento de los plazos previstos.",
+          "Coordiné el alcance con el responsable del producto y la validación continua con usuarios clave.",
         ],
       },
       {
@@ -78,20 +84,20 @@ export const translations: LocalizedContent = {
         location: "Ciudad de México",
         website: "ocra.com.mx",
         achievements: [
-          "Desarrollé aplicaciones móviles multiplataforma usando Ionic Framework (Android/iOS), junto con una REST API optimizada en Java, aumentando la productividad general de cientos de usuarios.",
-          "Implementé soluciones de Business Intelligence (BI) y reportes con Qlik Sense Cloud.",
-          "Proporcioné mantenimiento y soporte continuo para sistemas Java y PHP existentes, logrando una mejora del 35% en tiempos de respuesta mediante optimización de código y queries.",
+          "Desarrollé aplicaciones móviles multiplataforma usando Ionic Framework (Android/iOS), junto con una API REST optimizada en Java, aumentando la productividad general de cientos de usuarios.",
+          "Implementé soluciones de inteligencia de negocios (BI) y reportes con Qlik Sense Cloud.",
+          "Proporcioné mantenimiento y soporte continuo para sistemas Java y PHP existentes, logrando una mejora del 35% en tiempos de respuesta mediante optimización de código y consultas.",
         ],
       },
       {
         company: "TEED Tecnología Educativa",
-        role: "Software Developer",
+        role: "Desarrollador de software",
         period: "junio 2013 - junio 2015",
         location: "Ciudad de México",
         website: "teed.com.mx",
         achievements: [
-          "Desarrollé un LMS (Learning Management System) completo, liderando diseño de software, que fue utilizado por clientes como el Tecnológico de Monterrey, entre otros.",
-          "Implementé un REST API para integrar el LMS (Learning Management System) con distintas aplicaciones web y móviles.",
+          "Desarrollé un LMS (sistema de gestión del aprendizaje) completo, liderando diseño de software, que fue utilizado por clientes como el Tecnológico de Monterrey, entre otros.",
+          "Implementé una API REST para integrar el LMS (sistema de gestión del aprendizaje) con distintas aplicaciones web y móviles.",
           "Participé en el desarrollo de 'Teed Challenge' (Android/iOS), una aplicación multiplataforma para aprendizaje gamificado.",
           "Diseñé y desarrollé exitosamente distintas aplicaciones web y móviles, utilizando en cada una diversas tecnologías.",
         ],
@@ -99,7 +105,7 @@ export const translations: LocalizedContent = {
     ],
     skillsData: [
       {
-        category: "Cloud & DevOps",
+        category: "Nube y DevOps",
         items: [
           "Amazon Web Services (AppRunner, EC2, S3, Lambda, VPC)",
           "Docker",
@@ -109,29 +115,33 @@ export const translations: LocalizedContent = {
         ],
       },
       {
-        category: "Backend & Lenguajes",
+        category: "Backend y lenguajes",
         items: [
           "Python (Django, FastAPI)",
           "Java (Spring, Hibernate)",
-          "REST APIs",
+          "APIs REST", "GraphQL", "Arquitectura basada en eventos", "Colas de mensajes",
         ],
       },
       {
-        category: "Observabilidad & Testing",
+        category: "Observabilidad y pruebas",
         items: ["Sentry", "Honeycomb", "Pruebas automatizadas"],
       },
       {
-        category: "Datos & Automatización",
-        items: ["ETL (Extract, Transform, Load)", "Modelado de bases de datos", "Zapier", "n8n"],
+        category: "Integraciones empresariales",
+        items: ["Slack Platform", "Slack Block Kit", "MuleSoft", "Workday", "WQL"],
       },
       {
-        category: "IA Generativa",
-        items: ["ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
+        category: "Datos y automatización",
+        items: ["PostgreSQL", "Amazon Aurora", "SQL", "ETL (extracción, transformación y carga)", "Modelado de bases de datos", "Zapier", "n8n"],
+      },
+      {
+        category: "IA generativa",
+        items: ["Model Context Protocol (MCP)", "Flujos multiagente", "ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
       },
     ],
     certifications: [
       { name: "AWS Certified Cloud Practitioner" },
-      { name: "Gamification" },
+      { name: "Gamificación" },
       { name: "TOEFL" },
     ],
     educationData: [
@@ -171,14 +181,14 @@ export const translations: LocalizedContent = {
   },
   en: {
     hero: {
-      subtitle: "Senior Software Engineer · Tech Lead",
+      subtitle: "Senior Software Engineer · Backend",
       location: "Location",
     },
     about: {
       title: "About me",
       content: [
-        "Software Engineer with over 12 years of extensive experience in backend development, software architecture, and technical leadership. Proven success designing scalable APIs (Application Programming Interfaces), REST APIs, and GraphQL, driving quality improvements using Python (Django, FastAPI), Java, and AWS (Amazon Web Services).",
-        "Recognized for fostering collaborative, high-performance teams and delivering impactful, high-quality software. Specialized in microservices architecture, with knowledge in Cloud Computing, DevOps, CI/CD (Continuous Integration/Continuous Deployment), and full-stack backend development. I've led transformations from monoliths to microservices, implemented Infrastructure as Code (IaC) with Terraform and Docker, and elevated observability in mission-critical environments.",
+        "I’m a senior backend engineer with over 12 years of experience building APIs and distributed systems in Python and Java on AWS. At Salesforce, I work as an individual contributor on internal communications and event-driven approvals, connecting Slack with enterprise systems through REST APIs, message queues and MuleSoft.",
+        "Previously, I led an eight-person team through a migration from a Django monolith to microservices. My work spanned infrastructure as code with Terraform, production observability and coaching engineers on AI-assisted testing and code review.",
       ],
     },
     sections: {
@@ -198,11 +208,17 @@ export const translations: LocalizedContent = {
       {
         company: "Salesforce",
         role: "Senior Software Engineer",
-        period: "January 2026 - Current",
+        period: "January 2026 - Present",
         location: "Mexico City",
         website: "salesforce.com",
         achievements: [
-          "Develop tools aligned with the team's goals and needs.",
+          "Migrated delegated messaging to the Python platform for Slack bots. Most customers of the legacy app have since joined the new platform.",
+          "Connected Slack workflows to the internal approvals system so team leads could authorize colleagues to post on their behalf.",
+          "Built historical and recurring data collection jobs for Slack channel metrics in Amazon Aurora, refreshing SQL materialized views after each incremental run.",
+          "Built a REST API with API key authentication that let pilot applications submit approval requests outside Slack through the existing message queues.",
+          "Added two Workday approval types through MuleSoft, covering manager transfers and user management.",
+          "Shipped about 14 small enhancements in one month using AI-assisted development on the maintenance and stability team.",
+          "Built Slack Block Kit components for reviewing AI-suggested bank transaction tags as part of a five-day prototype with Finance and Design.",
         ],
       },
       {
@@ -277,7 +293,7 @@ export const translations: LocalizedContent = {
         items: [
           "Python (Django, FastAPI)",
           "Java (Spring, Hibernate)",
-          "REST APIs",
+          "REST APIs", "GraphQL", "Event-driven architecture", "Message queues",
         ],
       },
       {
@@ -285,12 +301,16 @@ export const translations: LocalizedContent = {
         items: ["Sentry", "Honeycomb", "Automated testing"],
       },
       {
+        category: "Enterprise integrations",
+        items: ["Slack Platform", "Slack Block Kit", "MuleSoft", "Workday", "WQL"],
+      },
+      {
         category: "Data & Automation",
-        items: ["ETL (Extract, Transform, Load)", "Database modeling", "Zapier", "n8n"],
+        items: ["PostgreSQL", "Amazon Aurora", "SQL", "ETL (Extract, Transform, Load)", "Database modeling", "Zapier", "n8n"],
       },
       {
         category: "Generative AI",
-        items: ["ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
+        items: ["Model Context Protocol (MCP)", "Multi-agent workflows", "ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
       },
     ],
     certifications: [

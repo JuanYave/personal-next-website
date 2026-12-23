@@ -1,0 +1,41 @@
+---
+title: "Slack Metrics: A Three-Year Backfill and a 30-Day Refresh Window"
+summary: "I split channel metrics collection into a historical backfill and a recurring job, then used materialized views to serve queries."
+publishedAt: "2026-07-15"
+language: "en"
+tags: ["slack","sql","data-pipelines"]
+featured: false
+slug: "slack-channel-metrics"
+---
+
+## Context
+
+I built a channel metrics pipeline at Salesforce. The first run had to make historical activity available for analysis. Every run after that had a much narrower job: keep the recent numbers current.
+
+## Problem
+
+For a channel with three years of history, a full crawl made sense on day one. Repeating that crawl every time someone wanted yesterday’s numbers would revisit years of activity outside the period of interest.
+
+## Constraints
+
+The recurring window needed some flexibility. A typical pass covered the last 30 days, but it could extend to three months. The query layer also needed a clear point at which newly collected activity became visible.
+
+## Decisions Made
+
+I built two crawlers. The first established a baseline for each channel, going back as far as three years in the example above. The second revisited recent activity on a recurring schedule.
+
+I stored the data in Amazon Aurora and used SQL materialized views for the metrics queries. After each recent-activity crawl, the pipeline refreshed those views. That put the work of preparing the query results on the collection schedule.
+
+For a reader, the distinction matters. A row can already be in Aurora while a query against a materialized view still returns the previous result.
+
+## Tradeoffs
+
+A rolling window limits the history each recurring run has to examine. It also puts a boundary on what that run can correct. If an older record changes outside the window, refreshing the view alone cannot recover a change the crawler never saw.
+
+## Outcome
+
+The pipeline supported historical analysis and recurring updates through the same set of views. A teammate later built an MCP integration on top of that data. My contribution was the collection and SQL layer.
+
+## What I’d Do Differently
+
+I’d expose two timestamps alongside the metrics: the end of the last successful crawl and the last successful view refresh. If a number looks stale, those timestamps tell the person investigating whether to look at collection or query preparation first.

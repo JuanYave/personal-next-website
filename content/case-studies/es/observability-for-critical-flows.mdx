@@ -1,0 +1,46 @@
+---
+title: "Observabilidad en los flujos que más importan"
+summary: "Un enfoque práctico para identificar señales útiles, aclarar responsabilidades y agilizar el diagnóstico en flujos críticos del backend."
+publishedAt: "2025-10-05"
+language: "es"
+tags:
+  - observability
+  - performance
+  - backend
+featured: true
+slug: "observability-for-critical-flows"
+---
+
+## Contexto
+
+Al crecer la plataforma, pocas incidencias se debían a una caída total del sistema. Lo difícil era detectar la degradación parcial: flujos que seguían funcionando, pero se volvían lentos, generaban ruido o resultaban difíciles de entender.
+
+## Problema
+
+El equipo necesitaba seguir el recorrido desde la solicitud hasta el resultado para el negocio. Los registros no bastaban. Necesitábamos saber dónde se consumía el tiempo, qué dependencias generaban ruido y cómo se manifestaban las regresiones entre servicios.
+
+## Restricciones
+
+- La instrumentación debía ayudar a depurar en producción sin abrumar al equipo.
+- El sistema ya atendía tráfico real, así que debíamos introducir los cambios de forma gradual.
+- Buscábamos señales que ayudaran a Producto e Ingeniería a tomar decisiones, además de las métricas de infraestructura.
+
+## Decisiones
+
+Impulsé la observabilidad como práctica habitual de ingeniería. Comprar herramientas era solo una parte. Usamos Sentry y Honeycomb para identificar tipos de fallos y patrones de latencia en los flujos más importantes.
+
+En vez de intentar instrumentarlo todo a la perfección, empezamos por los recorridos clave de los clientes y las tareas internas que influían en ellos. Eso nos dio resultados inmediatos y ayudó al equipo a reconocer qué telemetría era útil.
+
+## Ventajas y límites
+
+Mejorar la observabilidad también añade carga cognitiva. Más paneles y trazas solo ayudan si permiten responder antes a preguntas operativas.
+
+Priorizamos la calidad de las trazas sobre la cantidad de paneles. Buscábamos menos señales, más útiles y vinculadas a flujos concretos del negocio.
+
+## Resultado
+
+El diagnóstico se agilizó, las conversaciones sobre incidentes se volvieron más precisas y el equipo pudo decidir con mayor confianza dónde invertir el siguiente esfuerzo. Los datos concretos sobre rendimiento y fallos también mejoraron las discusiones de arquitectura.
+
+## Qué haría diferente
+
+Asignaría antes a alguien la responsabilidad de mantener cada panel clave. La instrumentación pierde valor rápidamente cuando nadie se encarga de que siga siendo confiable.
