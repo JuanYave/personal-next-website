@@ -4,7 +4,7 @@ Modern, responsive personal portfolio website showcasing professional experience
 
 ## 🚀 Tech Stack
 
-- **Framework**: Next.js 16.3.6 (App Router)
+- **Framework**: Next.js 16.5.3 (App Router)
 - **Language**: TypeScript 7 (with the TypeScript 6 compatibility API for tooling)
 - **Styling**: TailwindCSS 4
 - **Icons**: Lucide React
