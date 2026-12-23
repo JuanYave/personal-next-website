@@ -1,0 +1,36 @@
+---
+title: "MCP Events: What Did I Miss While Disconnected?"
+summary: "An approval is granted and then withdrawn while a client is offline. What should the client do when it reconnects?"
+publishedAt: "2026-12-23"
+language: "en"
+tags: ["mcp", "backend", "event-driven"]
+featured: true
+slug: "mcp-events"
+---
+
+## Two changes in ten seconds
+
+I’m researching the Events extension for the Model Context Protocol (MCP). My work on approval workflows gave me a small example to think through. Imagine an assistant waiting for permission to send an announcement.
+
+- **09:00:00** The client loses its connection.
+- **09:00:03** A reviewer approves the announcement.
+- **09:00:09** The reviewer spots a mistake and withdraws approval.
+- **09:00:10** The client reconnects.
+
+If the client receives the approval first and immediately sends the message, even a perfectly ordered replay can produce the wrong result.
+
+## Where the subscription resumes
+
+The [MCP TypeScript SDK guide to Events](https://ts.sdk.modelcontextprotocol.io/v2/clients/events.html) describes a beta extension that lets clients subscribe to event types a server offers. For this example, I’d call the event `approval.changed`.
+
+One detail caught my attention. Without a cursor, a retried subscription starts when the retry succeeds. The SDK can report a gap through `onGap`. In this example, both decisions could fall inside that gap.
+
+A cursor gives the client a place to resume. It still leaves a separate question for the service sending the announcement: is this action authorized **right now**?
+
+## The experiment I want to run
+
+I’d disconnect a test client, make both changes, then reconnect twice under different conditions. In one run I’d supply the last cursor. In the other I’d start fresh and observe how the client handles the gap.
+
+For a timeline, I’d want to recover both decisions. For the send operation, I’d have the service check the current approval at the point it commits to sending. A client-side check alone leaves time for the reviewer to withdraw approval between that check and the request.
+
+My first test assertion would be simple: **zero announcements sent**. Then I’d inspect the timeline to see whether it could explain why.

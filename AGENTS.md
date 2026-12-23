@@ -7,3 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Site conventions
+
+Keep the bilingual resume at / with a single compact blog banner. All writing lives under /blog.
+Add trusted MDX in content/notes or content/case-studies. Match the filename to the slug,
+when known, quote publishedAt as YYYY-MM-DD, and set featured for blog highlights.
+Keep canonical URLs, robots.txt and sitemap.xml aligned with https://juanjhs.dev.
+Run npm run lint, npm run typecheck and npm run build before handing off changes.
+
+Use /es and /en for page URLs. Pair every English MDX file with a complete Spanish translation in the collection's es/ folder. Keep matching filenames, slugs, tags and dates. Omit publishedAt if unknown.

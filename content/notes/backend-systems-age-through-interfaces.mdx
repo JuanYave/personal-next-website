@@ -1,0 +1,28 @@
+---
+title: "Backend Systems Age Through Their Interfaces"
+summary: "Most backend maintainability problems show up first in contracts, naming, and ownership, long before they show up in runtime graphs."
+publishedAt: "2025-12-01"
+language: "en"
+tags:
+  - architecture
+  - apis
+  - design
+featured: true
+slug: "backend-systems-age-through-interfaces"
+---
+
+## A useful mental model
+
+When a system starts feeling harder to change, I rarely look at infrastructure first. I look at interfaces: APIs, payload shape, event naming, ownership boundaries, and assumptions hidden in shared models.
+
+## Why this matters
+
+Teams can survive imperfect internals for a long time. They struggle much more when the contracts between parts of the system stop expressing intent clearly.
+
+## A healthy question
+
+When I review a design, I often ask: if a new engineer joined next week, would the interface help them make the right change, or would it force them to reverse-engineer the team’s history?
+
+## What good looks like
+
+The best interfaces reduce coordination cost. They make behavior legible, failure modes predictable, and ownership easier to assign.

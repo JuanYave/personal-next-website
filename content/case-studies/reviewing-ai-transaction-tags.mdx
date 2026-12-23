@@ -1,0 +1,47 @@
+---
+title: "Five Days to Put AI-Suggested Transaction Tags in Front of Reviewers"
+summary: "Our cross-functional team connected Tableau, Amazon Bedrock and Slack in a prototype that let Finance accept, reject or correct a suggestion."
+publishedAt: "2026-12-15"
+language: "en"
+tags: ["ai","amazon-bedrock","mcp","slack"]
+featured: true
+slug: "reviewing-ai-transaction-tags"
+---
+
+## Context
+
+During a five-day innovation event at Salesforce, I worked with colleagues in Finance, Design and Engineering across time zones. Finance already had a system for tagging bank transactions. Those tags appeared in a Tableau report.
+
+## Problem
+
+A suggested tag creates a second version of a transaction’s classification. If the original tag and the suggestion disagree, which one should a report display? Before tackling that reporting question, we wanted to show how a Finance reviewer could resolve the disagreement.
+
+## Constraints
+
+We had five days and lacked the clearance required to put a financial data integration into production. We kept the work at prototype scope, including a local store for review decisions.
+
+## Decisions Made
+
+The prototype read from Tableau through the Model Context Protocol (MCP). A teammate implemented the Amazon Bedrock integration that suggested tags. I built part of the review interface using Slack Block Kit.
+
+The Slack app gave reviewers three choices:
+
+- **Accept** the proposed tag.
+- **Reject** the suggestion.
+- **Correct** it by supplying a different tag.
+
+The third action was especially useful for the design. A rejection tells us the suggestion was wrong. A correction also tells us what the reviewer wanted instead.
+
+I shared my agent setup with a teammate in another time zone. He used it to review code and validate his work.
+
+## Tradeoffs
+
+Storing decisions locally let us demonstrate the review loop without changing the report. It left a real integration question open: if someone later edits the original tag, should an earlier correction still take precedence?
+
+## Outcome
+
+By the end of day five, we had a working prototype from Tableau lookup through Slack review. The decisions stayed in the local database. Connecting that database to Tableau as an additional source for overrides remained proposed work for an authorized Finance team.
+
+## What I’d Do Differently
+
+I’d bring a small set of fictional transactions to the first design session. For each one, I’d ask Finance to specify the expected report value after acceptance, rejection, correction and a later edit in the original system. Those examples would give the team concrete acceptance tests for the reporting integration.

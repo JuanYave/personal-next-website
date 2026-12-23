@@ -1,0 +1,36 @@
+---
+title: "MCP Events: ¿qué me perdí mientras estaba desconectado?"
+summary: "Alguien aprueba un anuncio y luego retira la autorización mientras el cliente está desconectado. ¿Qué debería hacer el cliente al reconectarse?"
+publishedAt: "2026-12-23"
+language: "es"
+tags: ["mcp", "backend", "event-driven"]
+featured: true
+slug: "mcp-events"
+---
+
+## Dos cambios en diez segundos
+
+Estoy investigando la extensión Events de Model Context Protocol (MCP). Mi trabajo con flujos de aprobación me dio un ejemplo para analizar. Imagina un asistente que espera permiso para enviar un anuncio.
+
+- **09:00:00** El cliente pierde la conexión.
+- **09:00:03** La persona que revisa el anuncio lo aprueba.
+- **09:00:09** Detecta un error y retira la aprobación.
+- **09:00:10** El cliente vuelve a conectarse.
+
+Si el cliente recibe primero la aprobación y envía el mensaje de inmediato, incluso reproducir los eventos en el orden exacto puede dar un resultado incorrecto.
+
+## Desde dónde se reanuda la suscripción
+
+La [guía de Events del SDK de MCP para TypeScript](https://ts.sdk.modelcontextprotocol.io/v2/clients/events.html) describe una extensión en fase beta que permite a los clientes suscribirse a los tipos de eventos que ofrece un servidor. En este ejemplo, llamaría al evento `approval.changed`.
+
+Un detalle me llamó la atención. Sin un cursor, al reintentar la suscripción, esta comienza en el momento en que el intento tiene éxito. El SDK puede avisar mediante `onGap` que hay un intervalo sin cubrir. En este ejemplo, ambas decisiones podrían haber ocurrido en ese intervalo.
+
+El cursor le indica al cliente desde dónde continuar. Para el servicio que envía el anuncio queda otra pregunta: ¿sigue autorizada la acción **en este momento**?
+
+## El experimento que quiero hacer
+
+Desconectaría un cliente de prueba, haría ambos cambios y probaría la reconexión en dos condiciones. En una prueba pasaría el último cursor. En la otra empezaría de cero y observaría cómo maneja el cliente el intervalo perdido.
+
+Para reconstruir el historial, querría recuperar ambas decisiones. Para el envío, haría que el servicio verificara la aprobación vigente en el momento en que se compromete a enviar el mensaje. Si solo se verifica en el cliente, todavía se puede retirar la aprobación entre la comprobación y la solicitud.
+
+Lo primero que comprobaría sería sencillo: **cero anuncios enviados**. Después revisaría el historial para ver si permite explicar por qué.

@@ -1,0 +1,46 @@
+---
+title: "From Monolith Pressure to Service Boundaries"
+summary: "How I led a backend transition toward service boundaries without turning the platform into an accidental distributed system."
+publishedAt: "2025-11-15"
+language: "en"
+tags:
+  - microservices
+  - architecture
+  - leadership
+featured: true
+slug: "monolith-to-services-playbook"
+---
+
+## Context
+
+At Yave, our backend had grown into a high-value monolith: productive, fast to iterate on, and deeply connected to the business. The pain was not that monoliths are bad. The pain was that a few domains were evolving at very different speeds, and the team needed clearer ownership to keep delivery healthy.
+
+## Problem
+
+The original platform made it easy to ship across teams, but it also concentrated release risk. A change in one critical workflow could ripple into unrelated areas, and the operational model did not make responsibility boundaries obvious.
+
+## Constraints
+
+- We could not pause roadmap delivery to do a long platform rewrite.
+- The business depended on stable customer-facing flows, so failure tolerance was low.
+- Team maturity varied by domain, which meant the architecture had to support gradual adoption.
+
+## Decisions Made
+
+I treated the migration as an organizational and product decision, not only a technical one. We identified the domains with the strongest autonomy pressure first, defined clearer contracts around them, and extracted them in stages.
+
+We paired that with infrastructure work that made the transition survivable: Docker-based consistency, Terraform for repeatable environments, and better observability before and during the extraction effort.
+
+## Tradeoffs
+
+Service boundaries improved ownership and release independence, but they also increased the number of moving parts. That meant new operational overhead, more explicit API contracts, and a higher need for instrumentation.
+
+The key tradeoff was pace versus certainty. We intentionally chose a slower, boring migration path because platform trust mattered more than a dramatic rewrite story.
+
+## Outcome
+
+The result was a backend that supported clearer team ownership, lower coupling in the highest-pressure domains, and a healthier path for future scaling. We improved delivery confidence without breaking the roadmap rhythm.
+
+## What I’d Do Differently
+
+I would formalize the service readiness checklist earlier. Teams need a sharper shared definition for when a domain is truly ready to leave the monolith, especially around observability, deployment ownership, and data boundaries.

@@ -1,0 +1,41 @@
+---
+title: "Métricas de Slack: tres años de historial y una ventana de actualización de 30 días"
+summary: "Separé la carga histórica de canales de la tarea recurrente y usé vistas materializadas para las consultas."
+publishedAt: "2026-07-15"
+language: "es"
+tags: ["slack","sql","data-pipelines"]
+featured: false
+slug: "slack-channel-metrics"
+---
+
+## Contexto
+
+En Salesforce desarrollé un proceso de recopilación de métricas de canales. La primera ejecución debía dejar disponible la actividad histórica para su análisis. Las siguientes tenían un objetivo más acotado: mantener al día las cifras recientes.
+
+## Problema
+
+En un canal con tres años de historial tenía sentido recorrerlo todo el primer día. Repetir ese recorrido cada vez que alguien quisiera las cifras de ayer implicaría revisar años de actividad fuera del periodo de interés.
+
+## Restricciones
+
+La ventana recurrente debía ser flexible. Un recorrido típico cubría los últimos 30 días, aunque podía ampliarse a tres meses. También necesitábamos saber en qué momento aparecería la actividad recién recopilada en las consultas.
+
+## Decisiones
+
+Desarrollé dos rastreadores. El primero establecía una referencia inicial por canal, con hasta tres años de historial en el ejemplo anterior. El segundo volvía a consultar la actividad reciente de forma periódica.
+
+Guardé los datos en Amazon Aurora y usé vistas materializadas de SQL para consultar las métricas. Después de cada recorrido de actividad reciente, el proceso actualizaba las vistas. Así, la preparación de los resultados seguía el mismo calendario que la recopilación.
+
+Para quien consulta los datos, la distinción importa. Una fila puede estar ya en Aurora mientras la vista materializada todavía devuelve el resultado anterior.
+
+## Ventajas y límites
+
+Una ventana móvil limita el historial que debe examinar cada ejecución recurrente. También limita lo que puede corregir. Si cambia un registro anterior a la ventana, actualizar la vista por sí solo no recupera un cambio que el rastreador nunca vio.
+
+## Resultado
+
+El proceso permitía analizar el historial y consultar las actualizaciones periódicas mediante las mismas vistas. Más adelante, un compañero desarrolló una integración MCP sobre esos datos. Mi aporte fue la recopilación y la capa SQL.
+
+## Qué haría diferente
+
+Mostraría dos marcas de tiempo junto a las métricas: el final del último recorrido exitoso y la última actualización correcta de las vistas. Si una cifra parece desactualizada, esas marcas indican si conviene revisar primero la recopilación o la preparación de los resultados.

@@ -18,8 +18,16 @@ export default function ExperienceSection(): ReactElement {
       <h2 className="section-heading">{t.sections.experience}</h2>
       
       <div className="space-y-8">
-        {t.experiences.map((experience) => (
-          <article
+        {t.experiences.map((experience, index) => {
+          const bullets = <ul className="space-y-2 text-base text-secondary">
+              {experience.achievements.map((achievement, index) => (
+                <li key={index} className="flex gap-2">
+                  <span className="bullet-dot" />
+                  <span>{achievement}</span>
+                </li>
+              ))}
+            </ul>;
+          return <article
             key={`${experience.company}-${experience.role}-${experience.period}`}
             className="relative border-l-2 border-border pl-6"
           >
@@ -46,16 +54,16 @@ export default function ExperienceSection(): ReactElement {
               </div>
             </div>
 
-            <ul className="space-y-2 text-sm text-secondary">
-              {experience.achievements.map((achievement, index) => (
-                <li key={index} className="flex gap-2">
-                  <span className="bullet-dot" />
-                  <span>{achievement}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+            {index < 2 ? bullets : (
+              <details>
+                <summary className="cursor-pointer font-medium text-accent mb-3">
+                  {language === "es" ? "Responsabilidades y logros" : "Responsibilities and achievements"}
+                </summary>
+                {bullets}
+              </details>
+            )}
+          </article>;
+        })}
       </div>
     </section>
   );

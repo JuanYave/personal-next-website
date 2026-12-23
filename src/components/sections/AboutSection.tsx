@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+
 
 /**
  * About section component with personal description
@@ -18,6 +20,10 @@ export default function AboutSection(): ReactElement {
         {t.about.content.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link className="action primary" href={`/${language}/blog/case-studies`}>{language === "es" ? "Ver casos de estudio" : "View case studies"}</Link>
+        <a className="action" href={`mailto:${t.contactInfo.email}`}>{language === "es" ? "Contacto" : "Contact"}</a>
       </div>
     </section>
   );

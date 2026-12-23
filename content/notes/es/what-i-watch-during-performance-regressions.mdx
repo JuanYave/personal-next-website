@@ -1,0 +1,28 @@
+---
+title: "Qué reviso primero cuando empeora el rendimiento"
+summary: "Una lista breve para acotar las regresiones de rendimiento del backend antes de que el equipo empiece a optimizar al azar."
+publishedAt: "2025-10-28"
+language: "es"
+tags:
+  - performance
+  - debugging
+  - observability
+featured: false
+slug: "what-i-watch-during-performance-regressions"
+---
+
+## Primero identifico el patrón de la lentitud
+
+Antes de optimizar, quiero saber si la regresión es generalizada o local, constante o intermitente, y si afecta a los usuarios o solo a procesos internos. El patrón importa más que la primera conjetura.
+
+## Mi primera revisión
+
+1. Identificar el flujo afectado y su rendimiento habitual.
+2. Revisar los cambios recientes en esa parte del sistema.
+3. Comparar la distribución de la latencia, además de los promedios.
+4. Separar el tiempo de la aplicación del que consumen sus dependencias.
+5. Comprobar si los reintentos, los tiempos de espera agotados o la acumulación de mensajes en las colas agravan el problema.
+
+## Por qué funciona
+
+Los equipos pierden tiempo cuando optimizan sin aislar el verdadero cuello de botella. Es más fácil corregir una regresión una vez que sabes si el origen está en el código, la estructura de los datos, la infraestructura o la contrapresión.

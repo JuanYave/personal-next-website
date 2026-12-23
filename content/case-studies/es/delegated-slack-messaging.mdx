@@ -1,0 +1,41 @@
+---
+title: "¿Quién puede publicar en nombre de otra persona en Slack?"
+summary: "Dos sistemas permitían enviar mensajes. Para unificarlos, había que distinguir a quien solicitaba la publicación de la identidad que verían los lectores."
+publishedAt: "2026-06-15"
+language: "es"
+tags: ["slack","architecture","authorization"]
+featured: true
+slug: "delegated-slack-messaging"
+---
+
+## Contexto
+
+En Salesforce trabajé en una plataforma de Python que enviaba mensajes mediante bots de Slack. Otro sistema más antiguo permitía publicar mensajes en nombre de otra persona.
+
+## Problema
+
+Imagina que alguien prepara un anuncio para su responsable de equipo. Una persona inicia la solicitud, otra decide si concede el permiso y los lectores ven a esta última como remitente. Un único campo llamado `user` ya sería ambiguo antes de que el mensaje saliera de la aplicación.
+
+## Restricciones
+
+El equipo ya tenía un sistema de aprobaciones. El responsable también debía autorizar el acceso a través de Slack. Cada paso respondía a una pregunta distinta. ¿Aceptó delegar la publicación? ¿Completó la autorización en Slack para hacerlo posible?
+
+## Decisiones
+
+Migré la funcionalidad del sistema anterior a la plataforma de bots. También planifiqué un cambio en el modelo de datos para pasar de un registro específico de bots a una **persona** que representara de forma más general la identidad del remitente.
+
+Investigué los pasos de los flujos de trabajo de Slack y desarrollé una pequeña aplicación que los conectaba con nuestro sistema de aprobaciones. Un miembro del equipo podía solicitar permiso en Slack. El responsable recibía la solicitud y completaba la autorización en Slack antes de que su compañero pudiera publicar en su nombre.
+
+## Ventajas y límites
+
+Compartir la ruta de envío eliminó funciones duplicadas, pero un modelo común de remitente puede ocultar diferencias importantes. Un bot puede representar un servicio. Usar la identidad de una persona implica contar con su consentimiento. El diseño debe distinguir quién solicitó acceso, quién lo concedió y quién figura como autor.
+
+## Resultado
+
+La mayoría de los clientes de la aplicación anterior ya se incorporó a la nueva plataforma. Migrar el envío delegado hizo posible retirar la aplicación anterior, simplificar el mantenimiento y desarrollar nuevas funciones en un solo lugar.
+
+La migración al modelo general de identidades quedó en fase de diseño.
+
+## Qué haría diferente
+
+Empezaría la revisión del diseño con un caso de revocación. Supongamos que un responsable retira el permiso después de que alguien programa un anuncio. ¿Debe enviarse de todas formas? Pediría al equipo que decidiera cuándo verificar el permiso y qué explicación dar a quien programó el anuncio si se cancela el envío.

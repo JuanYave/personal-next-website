@@ -1,53 +1,25 @@
 "use client";
 
-/**
- * Language provider component for managing language preferences
- * Supports Spanish and English with persistent storage
- */
-import type { ReactNode } from "react";
-import { createContext, useContext, useEffect, useState } from "react";
+import {createContext, useContext, useEffect, type ReactNode} from "react";
+import { useRouter } from "next/navigation";
 
 export type Language = "es" | "en";
+const LanguageContext = createContext<Language>("es");
 
-type LanguageContextType = {
-  language: Language;
-  setLanguage: (language: Language) => void;
-};
-
-const LanguageContext = createContext<LanguageContextType | undefined>(
-  undefined
-);
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("es");
-
+export function LanguageProvider({children, language}: {children:ReactNode; language:Language}) {
   useEffect(() => {
-    const stored = localStorage.getItem("language") as Language | null;
-    if (stored && (stored === "es" || stored === "en")) {
-      // Restore browser-only preferences after hydration, keeping server markup stable.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setLanguageState(stored);
-    }
-  }, []);
-
-  const setLanguage = (newLanguage: Language) => {
-    setLanguageState(newLanguage);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("language", newLanguage);
-    }
-  };
-
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+    document.cookie = `language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  }, [language]);
+  return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+  const language = useContext(LanguageContext);
+  const router = useRouter();
+  function setLanguage(next: Language) {
+    const {pathname, search, hash} = window.location;
+    const target = pathname.replace(/^\/(es|en)\b/, "/" + next);
+    router.push(target + search + (pathname.includes("/blog/") ? "" : hash));
   }
-  return context;
+  return {language, setLanguage};
 }

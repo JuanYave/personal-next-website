@@ -1,17 +1,14 @@
-/**
- * Sitemap configuration for SEO
- * Defines all public URLs for search engine crawlers
- */
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { getEntries } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://juanjhs.dev";
-
-  return [
-    {
-      url: baseUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = "https://juanjhs.dev";
+  const urls: MetadataRoute.Sitemap = [];
+  for (const lang of ["es","en"] as const) {
+    const entries = await Promise.all([getEntries("notes",lang),getEntries("case-studies",lang)]);
+    const paths = ["", "/blog", "/blog/case-studies", "/blog/notes", "/blog/now",
+      ...entries.flat().map(e => `/blog/${e.collection}/${e.slug}`)];
+    for (const path of paths) urls.push({url: base + "/" + lang + path});
+  }
+  return urls;
 }

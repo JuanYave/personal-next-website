@@ -1,0 +1,28 @@
+---
+title: "What I Watch First During Performance Regressions"
+summary: "A short checklist for narrowing down backend regressions before the team disappears into random optimization."
+publishedAt: "2025-10-28"
+language: "en"
+tags:
+  - performance
+  - debugging
+  - observability
+featured: false
+slug: "what-i-watch-during-performance-regressions"
+---
+
+## Start with the shape of the slowdown
+
+Before optimizing, I want to know whether the regression is broad or local, steady or bursty, and user-facing or internal. The pattern matters more than the first guess.
+
+## My first pass
+
+1. Identify the affected flow and the expected baseline.
+2. Check recent changes near that path.
+3. Compare latency distribution, not only averages.
+4. Separate app time from dependency time.
+5. Confirm whether retries, timeouts, or queue buildup are amplifying the issue.
+
+## Why this works
+
+Teams waste time when they optimize without isolating the actual bottleneck. A regression is easier to fix once you know whether you are dealing with code, data shape, infrastructure, or backpressure.

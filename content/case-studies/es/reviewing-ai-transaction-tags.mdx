@@ -1,0 +1,47 @@
+---
+title: "Cinco días para que Finanzas pudiera revisar etiquetas sugeridas por IA"
+summary: "Nuestro equipo multidisciplinario conectó Tableau, Amazon Bedrock y Slack en un prototipo que permitía a Finanzas aceptar, rechazar o corregir sugerencias."
+publishedAt: "2026-12-15"
+language: "es"
+tags: ["ai","amazon-bedrock","mcp","slack"]
+featured: true
+slug: "reviewing-ai-transaction-tags"
+---
+
+## Contexto
+
+Durante un evento de innovación de cinco días en Salesforce, trabajé con compañeros de Finanzas, Diseño e Ingeniería en distintos husos horarios. Finanzas ya tenía un sistema para etiquetar transacciones bancarias. Esas etiquetas aparecían en un reporte de Tableau.
+
+## Problema
+
+La sugerencia ofrece una segunda clasificación para la misma transacción. Si difiere de la etiqueta original, ¿cuál debe aparecer en el reporte? Antes de resolverlo, queríamos mostrar cómo podría decidirlo la persona de Finanzas encargada de la revisión.
+
+## Restricciones
+
+Teníamos cinco días y carecíamos de autorización para poner en producción una integración con datos financieros. Limitamos el trabajo a un prototipo que guardaba las decisiones localmente.
+
+## Decisiones
+
+El prototipo consultaba Tableau mediante Model Context Protocol (MCP). Un compañero implementó la integración con Amazon Bedrock para sugerir etiquetas. Yo desarrollé parte de la interfaz de revisión con Slack Block Kit.
+
+La aplicación de Slack ofrecía tres opciones:
+
+- **Aceptar** la etiqueta propuesta.
+- **Rechazar** la sugerencia.
+- **Corregirla** indicando otra etiqueta.
+
+La tercera opción fue especialmente útil para el diseño. Un rechazo nos indica que la sugerencia era incorrecta. Una corrección también nos dice qué etiqueta quería la persona.
+
+Compartí mi configuración de agentes con un compañero de otro huso horario. La utilizó para revisar código y validar su trabajo.
+
+## Ventajas y límites
+
+Guardar las decisiones localmente nos permitió demostrar el flujo sin modificar el reporte. Quedó abierta una pregunta de integración: si alguien edita después la etiqueta original, ¿debe seguir prevaleciendo la corrección anterior?
+
+## Resultado
+
+Al terminar el quinto día teníamos un prototipo funcional, desde la consulta en Tableau hasta la revisión en Slack. Las decisiones se quedaron en la base de datos local. Conectarla a Tableau como fuente adicional para aplicar las correcciones quedó como propuesta para un equipo autorizado de Finanzas.
+
+## Qué haría diferente
+
+Llevaría algunas transacciones ficticias a la primera sesión de diseño. Para cada una pediría a Finanzas el valor esperado en el reporte después de aceptar, rechazar o corregir la sugerencia y tras una edición posterior en el sistema original. Esos ejemplos servirían como pruebas de aceptación para la integración.
