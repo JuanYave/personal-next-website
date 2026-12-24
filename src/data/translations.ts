@@ -7,13 +7,15 @@ import type { LocalizedContent } from "@/types/translations";
 export const translations: LocalizedContent = {
   es: {
     hero: {
-      subtitle: "Ingeniero de software sénior · Backend",
+      subtitle: "Ingeniero backend sénior · IA aplicada",
       location: "Ubicación",
     },
     about: {
       title: "Sobre mí",
       content: [
-        "Soy ingeniero backend con más de 12 años de experiencia en el desarrollo de APIs y sistemas distribuidos con Python, Java y AWS. En Salesforce desarrollo herramientas de comunicación interna y sistemas de aprobación basados en eventos. Conecto Slack con aplicaciones empresariales mediante APIs REST, colas de mensajes y MuleSoft.",
+        "Llevo más de 12 años desarrollando APIs y sistemas distribuidos con Python, Java y AWS. Desarrollo servidores MCP (Model Context Protocol) para conectar asistentes de IA con herramientas y datos de backend.",
+        "En mi trabajo diario, elijo entre distintos modelos de IA y combino habilidades reutilizables según la tarea. Uso agentes para implementar cambios, depurar código y diseñar pruebas. Otros agentes revisan el código y comprueban que el resultado cumpla los requisitos originales.",
+        "En Salesforce desarrollo herramientas de comunicación interna y sistemas de aprobación basados en eventos. Conecto Slack con aplicaciones empresariales mediante APIs REST, colas de mensajes y MuleSoft.",
         "Antes lideré a un equipo de ocho personas en la migración de un monolito de Django a microservicios. Implementé infraestructura como código con Terraform, incorporé observabilidad en producción y capacité al equipo en el uso de IA para pruebas y revisión de código.",
       ],
     },
@@ -33,18 +35,18 @@ export const translations: LocalizedContent = {
     experiences: [
       {
         company: "Salesforce",
-        role: "Ingeniero de software sénior",
+        role: "Senior Member of Technical Staff (SMTS)",
         period: "enero 2026 - Presente",
         location: "Ciudad de México",
         website: "salesforce.com",
         achievements: [
+          "Entregué unas 14 mejoras pequeñas en un mes como parte del equipo de mantenimiento y estabilidad, usando desarrollo asistido por IA.",
+          "Implementé componentes de Slack Block Kit para revisar etiquetas sugeridas por IA en transacciones bancarias. El equipo completó el prototipo en cinco días.",
           "Migré el envío delegado a la plataforma de bots de Slack en Python. La mayoría de los clientes de la aplicación anterior ya se incorporó a la nueva plataforma.",
           "Integré los flujos de trabajo de Slack con el sistema interno de aprobaciones para que los responsables de equipo pudieran autorizar a otras personas a publicar en su nombre.",
           "Implementé la carga histórica y la actualización periódica de métricas de canales de Slack en Amazon Aurora, con vistas materializadas de SQL que se actualizaban tras cada carga incremental.",
           "Desarrollé una API REST protegida con una clave de acceso que permitió iniciar aprobaciones fuera de Slack durante el piloto, reutilizando las colas de mensajes existentes.",
           "Incorporé dos tipos de aprobación de Workday mediante MuleSoft, uno para cambios de responsable y otro para gestión de usuarios.",
-          "Entregué unas 14 mejoras pequeñas en un mes como parte del equipo de mantenimiento y estabilidad, usando desarrollo asistido por IA.",
-          "Implementé componentes de Slack Block Kit para revisar etiquetas sugeridas por IA en transacciones bancarias. El equipo completó el prototipo en cinco días.",
         ],
       },
       {
@@ -105,6 +107,10 @@ export const translations: LocalizedContent = {
     ],
     skillsData: [
       {
+        category: "Ingeniería de IA",
+        items: ["Desarrollo de servidores MCP", "Selección de modelos de IA", "Habilidades de agentes", "Desarrollo con agentes", "Flujos multiagente", "ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
+      },
+      {
         category: "Nube y DevOps",
         items: [
           "Amazon Web Services (AppRunner, EC2, S3, Lambda, VPC)",
@@ -133,10 +139,6 @@ export const translations: LocalizedContent = {
       {
         category: "Datos y automatización",
         items: ["PostgreSQL", "Amazon Aurora", "SQL", "ETL (extracción, transformación y carga)", "Modelado de bases de datos", "Zapier", "n8n"],
-      },
-      {
-        category: "IA generativa",
-        items: ["Model Context Protocol (MCP)", "Flujos multiagente", "ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
       },
     ],
     certifications: [
@@ -181,13 +183,15 @@ export const translations: LocalizedContent = {
   },
   en: {
     hero: {
-      subtitle: "Senior Software Engineer · Backend",
+      subtitle: "Senior Backend Engineer · Applied AI",
       location: "Location",
     },
     about: {
       title: "About me",
       content: [
-        "I’m a senior backend engineer with over 12 years of experience building APIs and distributed systems in Python and Java on AWS. At Salesforce, I work as an individual contributor on internal communications and event-driven approvals, connecting Slack with enterprise systems through REST APIs, message queues and MuleSoft.",
+        "I’m a senior backend engineer with over 12 years of experience building APIs and distributed systems in Python and Java on AWS. I build Model Context Protocol (MCP) servers that connect AI assistants to backend tools and data.",
+        "I use agent-driven development in my daily work. I choose from different AI models and combine reusable agent skills to implement changes, debug issues and design tests. Separate agents review the code and check the result against the original requirements.",
+        "At Salesforce, I work as an individual contributor on internal communications and event-driven approvals, connecting Slack with enterprise systems through REST APIs, message queues and MuleSoft.",
         "Previously, I led an eight-person team through a migration from a Django monolith to microservices. My work spanned infrastructure as code with Terraform, production observability and coaching engineers on AI-assisted testing and code review.",
       ],
     },
@@ -207,18 +211,18 @@ export const translations: LocalizedContent = {
     experiences: [
       {
         company: "Salesforce",
-        role: "Senior Software Engineer",
+        role: "Senior Member of Technical Staff (SMTS)",
         period: "January 2026 - Present",
         location: "Mexico City",
         website: "salesforce.com",
         achievements: [
+          "Shipped about 14 small enhancements in one month using AI-assisted development on the maintenance and stability team.",
+          "Built Slack Block Kit components for reviewing AI-suggested bank transaction tags as part of a five-day prototype with Finance and Design.",
           "Migrated delegated messaging to the Python platform for Slack bots. Most customers of the legacy app have since joined the new platform.",
           "Connected Slack workflows to the internal approvals system so team leads could authorize colleagues to post on their behalf.",
           "Built historical and recurring data collection jobs for Slack channel metrics in Amazon Aurora, refreshing SQL materialized views after each incremental run.",
           "Built a REST API with API key authentication that let pilot applications submit approval requests outside Slack through the existing message queues.",
           "Added two Workday approval types through MuleSoft, covering manager transfers and user management.",
-          "Shipped about 14 small enhancements in one month using AI-assisted development on the maintenance and stability team.",
-          "Built Slack Block Kit components for reviewing AI-suggested bank transaction tags as part of a five-day prototype with Finance and Design.",
         ],
       },
       {
@@ -234,7 +238,7 @@ export const translations: LocalizedContent = {
           "Successfully led migration from monolithic to microservices architecture, integrating Infrastructure as Code (IaC) (Terraform, Docker) and observability tools (Sentry, Honeycomb).",
           "Developed backend solutions through REST APIs and business logic in Python (Django, FastAPI).",
           "Implemented optimization, caching, and performance tuning strategies to maximize system performance.",
-          "Recently trained the team to leverage LLMs (Large Language Models) such as ChatGPT and Claude to improve productivity, code quality, test coverage, and code review processes.",
+          "Trained the team to use language models such as ChatGPT and Claude to improve productivity, code quality, test coverage and code reviews.",
           "Technical leadership focused on quality, productivity, and effective teamwork.",
         ],
       },
@@ -279,6 +283,10 @@ export const translations: LocalizedContent = {
     ],
     skillsData: [
       {
+        category: "AI Engineering",
+        items: ["MCP server development", "AI model selection", "Agent skills", "Agent-driven development", "Multi-agent workflows", "ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
+      },
+      {
         category: "Cloud & DevOps",
         items: [
           "Amazon Web Services (AppRunner, EC2, S3, Lambda, VPC)",
@@ -307,10 +315,6 @@ export const translations: LocalizedContent = {
       {
         category: "Data & Automation",
         items: ["PostgreSQL", "Amazon Aurora", "SQL", "ETL (Extract, Transform, Load)", "Database modeling", "Zapier", "n8n"],
-      },
-      {
-        category: "Generative AI",
-        items: ["Model Context Protocol (MCP)", "Multi-agent workflows", "ChatGPT", "Claude", "Gemini", "Cursor", "Windsurf"],
       },
     ],
     certifications: [

@@ -1,56 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light;
-  --background: #f5f5f5;
-  --sidebar-bg: #fff;
-  --sidebar-header-bg: #8E4D57;
-  --sidebar-header-text: #fff;
-  --main-bg: #fff;
-  --text-primary: #292929;
-  --text-secondary: #505050;
-  --text-muted: #626262;
-  --accent: #8E4D57;
-  --accent-hover: #753f47;
-  --accent-foreground: #fff;
-  --accent-soft: rgba(142, 77, 87, 0.09);
-  --border: #e8e8e8;
-  --shadow: rgba(0, 0, 0, 0.08);
-}
-
+:root,
 [data-theme="light"] {
   color-scheme: light;
-  --background: #f5f5f5;
+  --background: #f6f9fc;
   --sidebar-bg: #fff;
-  --sidebar-header-bg: #8E4D57;
+  --sidebar-header-bg: #164361;
   --sidebar-header-text: #fff;
   --main-bg: #fff;
-  --text-primary: #292929;
-  --text-secondary: #505050;
-  --text-muted: #626262;
-  --accent: #8E4D57;
-  --accent-hover: #753f47;
+  --text-primary: #192838;
+  --text-secondary: #405468;
+  --text-muted: #53667a;
+  --accent: #075f80;
+  --accent-hover: #064967;
   --accent-foreground: #fff;
-  --accent-soft: rgba(142, 77, 87, 0.09);
-  --border: #e8e8e8;
+  --accent-soft: rgba(14, 128, 170, 0.08);
+  --border: #dce6ef;
   --shadow: rgba(0, 0, 0, 0.08);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #1a1a1a;
-  --sidebar-bg: #242424;
-  --sidebar-header-bg: #1a1a1a;
-  --sidebar-header-text: #e5e5e5;
-  --main-bg: #242424;
-  --text-primary: #e5e5e5;
-  --text-secondary: #cecece;
-  --text-muted: #b4b4b4;
-  --accent: #f1abb7;
-  --accent-hover: #ffd4dc;
-  --accent-foreground: #242424;
-  --accent-soft: rgba(142, 77, 87, 0.18);
-  --border: #3a3a3a;
+  --background: #101722;
+  --sidebar-bg: #17212e;
+  --sidebar-header-bg: #112e44;
+  --sidebar-header-text: #e7eef7;
+  --main-bg: #17212e;
+  --text-primary: #e7eef7;
+  --text-secondary: #c1cedd;
+  --text-muted: #a4b5c8;
+  --accent: #79d6f2;
+  --accent-hover: #b2ecff;
+  --accent-foreground: #17212e;
+  --accent-soft: rgba(102, 205, 240, 0.1);
+  --border: #304154;
   --shadow: rgba(0, 0, 0, 0.3);
 }
 
@@ -82,7 +65,8 @@ body { overflow-wrap: anywhere; }
 .theme-toggle button[aria-pressed=true] { background: var(--accent-soft); text-decoration: underline; }
 
 ::selection {
-  background: rgba(84, 186, 78, 0.3);
+  background: #b4ebff;
+  color: #10283d;
 }
 
 section {

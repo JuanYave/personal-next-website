@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+ <defs>
+  <pattern id="grid" width="84" height="46" patternUnits="userSpaceOnUse">
+   <path d="M0 0L84 46M84 0L0 46" stroke="#8adfff" opacity=".17" stroke-width=".8"/>
+   <circle r="1.4" cx="42" cy="23" fill="#97eaff" opacity=".4"/>
+  </pattern>
+  <radialGradient id="fade"><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edge"><ellipse cx="320" cy="280" rx="320" ry="266" fill="url(#fade)"/></mask>
+  <linearGradient id="face" x2=".85" y2="1">
+   <stop stop-color="#fff" stop-opacity=".52"/><stop offset=".28" stop-color="#061d3a" stop-opacity=".62"/>
+   <stop offset=".64" stop-color="#081336" stop-opacity=".81"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+  </linearGradient>
+  <linearGradient id="rim">
+   <stop stop-color="white"/><stop offset=".04" stop-color="#04112e" stop-opacity=".5"/>
+   <stop offset=".46" stop-color="#091433" stop-opacity=".88"/><stop offset=".5" stop-color="white" stop-opacity=".62"/>
+   <stop offset=".54" stop-color="#06122e" stop-opacity=".47"/><stop offset=".94" stop-color="#071431" stop-opacity=".85"/><stop offset="1" stop-color="white"/>
+  </linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="fog" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="26"/></filter>
+  <path id="plane" d="M-182 -12L-23 -99Q0 -111 23 -99L182 -12Q204 0 182 12L23 99Q0 111 -23 99L-182 12Q-204 0 -182 -12Z"/>
+  <g id="layer" stroke="currentColor">
+   <use href="#plane" fill="currentColor" opacity=".52" filter="url(#fog)" y="18"/>
+   <path d="M-193 0V22Q-193 28 -182 34L-23 121Q0 133 23 121L182 34Q193 28 193 22V0Z" fill="currentColor"/>
+   <path d="M-193 0V22Q-193 28 -182 34L-23 121Q0 133 23 121L182 34Q193 28 193 22V0Z" fill="url(#rim)"/>
+   <use href="#plane" fill="currentColor"/>
+   <use href="#plane" fill="url(#face)"/>
+   <use href="#plane" stroke-width="7" filter="url(#glow)"/>
+   <use href="#plane" stroke="#eefeff" stroke-width="1.6"/>
+   <use href="#plane" transform="scale(.94)" opacity=".65"/>
+   <use href="#plane" transform="scale(.79)" stroke-dasharray="3 6" opacity=".6"/>
+   <path d="M-163 32L-105 64M-163 37L-105 69" stroke-width="2"/>
+   <path d="M128 53l38 -21" stroke-width="5" stroke-dasharray="2 5" stroke="white"/>
+  </g>
+  <g id="node">
+   <circle r="10" fill="currentColor" filter="url(#glow)"/>
+   <circle r="5" fill="white" stroke="currentColor" stroke-width="2"/>
+   <circle r="11" stroke="currentColor" opacity=".6"/>
+  </g>
+  <g id="wire" stroke="currentColor">
+   <path d="M0 0l-84 -46v-62l-66 -36M-57 0l-46 -25v-38l-62 -34M-68 20l-84 -46" stroke-width="1.5"/>
+   <use href="#node" x="-150" y="-144"/><use href="#node" x="-165" y="-97"/><use href="#node" x="-152" y="-26"/>
+  </g>
+ </defs>
+ <path fill="url(#grid)" mask="url(#edge)" d="M0 0h640v540H0z"/>
+ <g transform="translate(320 270)">
+  <use href="#wire" transform="translate(-110 -14)" color="#44faff"/>
+  <use href="#wire" transform="translate(110 -14) scale(-1 1)" color="#60cbff"/>
+  <use href="#wire" transform="translate(-110 34) scale(1 -1)" color="#9481ff"/>
+  <use href="#wire" transform="translate(110 34) scale(-1 -1)" color="#c780ff"/>
+  <use href="#layer" y="96" color="#a665ff"/>
+  <use href="#layer" color="#498bff"/>
+  <use href="#layer" y="-96" color="#30ebf8"/>
+  <g stroke="#ecffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -96) matrix(1 .54 -1 .54 0 0)">
+   <path id="code" d="M-27 -25L-53 0L-27 25M27 -25L53 0L27 25M10 -36L-10 36"/>
+   <use href="#code" filter="url(#glow)"/>
+  </g>
+  <path stroke="#b1efff" opacity=".65" stroke-dasharray="3 6" d="M-193 -180V145M193 -180V145M0 -242V-202M0 10V251"/>
+  <g color="#71faff"><use href="#node" x="-193" y="-180"/><use href="#node" x="193" y="-180"/><use href="#node" y="-242"/></g>
+ </g>
+</svg>

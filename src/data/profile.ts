@@ -23,7 +23,7 @@ export const contactInfo: ContactInfo = {
 export const experiences: Experience[] = [
   {
     company: "Salesforce",
-    role: "Senior Software Engineer",
+    role: "Senior Member of Technical Staff (SMTS)",
     period: "enero 2026 - Presente",
     location: "Ciudad de México",
     achievements: [

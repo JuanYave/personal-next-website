@@ -6,7 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls: MetadataRoute.Sitemap = [];
   for (const lang of ["es","en"] as const) {
     const entries = await Promise.all([getEntries("notes",lang),getEntries("case-studies",lang)]);
-    const paths = ["", "/blog", "/blog/case-studies", "/blog/notes", "/blog/now",
+    const paths = ["", "/resume", "/blog", "/blog/case-studies", "/blog/notes", "/blog/now",
       ...entries.flat().map(e => `/blog/${e.collection}/${e.slug}`)];
     for (const path of paths) urls.push({url: base + "/" + lang + path});
   }
