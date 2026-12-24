@@ -62,8 +62,10 @@ export default async function Home({ params }: PageProps) {
         ? "Defino las responsabilidades de cada servicio y uso eventos y colas de mensajes para coordinar su trabajo."
         : "I define service boundaries and use events and message queues to coordinate work across services.",
       reading: {
-        href: base + "/blog/case-studies/delegated-slack-messaging",
-        label: es ? "Cómo funcionan las aprobaciones en Slack" : "How Slack approvals work",
+        href: base + "/blog/notes/duplicate-message-delivery",
+        label: es
+          ? "¿Qué pasa cuando un mensaje se procesa dos veces?"
+          : "What happens when a message is processed twice?",
       },
     },
     {
