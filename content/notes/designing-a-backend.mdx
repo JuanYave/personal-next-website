@@ -1,0 +1,27 @@
+---
+title: "The first question I ask when designing a backend"
+summary: "A room reservation looks like a calendar problem until two people claim the last available slot."
+language: "en"
+tags: ["architecture","design"]
+featured: false
+slug: "designing-a-backend"
+---
+
+Before drawing a service diagram, I'd finish this sentence: even when two requests race, the system must never confirm the same room for overlapping times.
+
+That one rule gives the design a center of gravity. The calendar can show a slightly stale view. The component that confirms a reservation needs an authoritative answer.
+
+## Draw the uncomfortable sequence
+
+1. Two clients see the room available.
+2. Both request overlapping intervals.
+3. One reservation commits. Its confirmation email fails.
+4. The other client is still waiting.
+
+I'd put the overlap check and the write under one concurrency guarantee, such as a database constraint that rejects overlapping intervals for the same room. A unique start time alone misses a booking that begins halfway through another.
+
+## What can wait?
+
+The second caller needs a conflict response. The first needs a way to retrieve the confirmed reservation even if the email never arrives. A durable notification job can retry delivery independently.
+
+Now I have a reason for each boundary in the diagram. The booking decision needs consistency. Email delivery needs recovery. The calendar needs a clear way to refresh.

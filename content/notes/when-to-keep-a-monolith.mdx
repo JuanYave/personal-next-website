@@ -1,0 +1,22 @@
+---
+title: "When I would keep a monolith"
+summary: "Before extracting a service, I want to know which decisions the team could make independently afterward."
+language: "en"
+tags: ["architecture","microservices"]
+featured: false
+slug: "when-to-keep-a-monolith"
+---
+
+I’ve [led a migration toward services](/en/blog/case-studies/monolith-to-services-playbook). One question I'd take into the next design review is whether the proposed split changes the way we release software.
+
+## Try the boundary on a real change
+
+Consider pricing and checkout. Take a recent discount rule and sketch the changes on both sides. Can pricing ship the rule while the old checkout still works? Can checkout explain what the customer agreed to pay if prices change later?
+
+If every rule requires coordinated releases and both modules update the same records, I'd start with a module boundary inside the application. Give one module responsibility for the quote and make checkout consume a documented result. Test both versions of that result.
+
+## What would change my mind?
+
+An independently evolving contract, a clear owner and a workload that needs its own scaling policy would make extraction more attractive. I'd still ask who handles a timeout halfway through checkout.
+
+A useful outcome of this exercise might be a better quote interface and exactly the same number of deployments.

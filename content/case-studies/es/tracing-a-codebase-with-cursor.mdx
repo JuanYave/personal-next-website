@@ -1,0 +1,28 @@
+---
+title: "Cómo conocí una base de código con Cursor siguiendo el recorrido de los datos"
+summary: "Seguí un flujo entre repositorios de Django, Node.js e infraestructura. Tuve que verificar cada paso de la explicación."
+language: "es"
+tags: ["ai","architecture","debugging"]
+featured: false
+slug: "tracing-a-codebase-with-cursor"
+---
+
+A finales de marzo de 2026 todavía me estaba familiarizando con los sistemas de mi nuevo trabajo. Había aplicaciones en Django, otras en Node.js y repositorios dedicados a infraestructura. El README de cada repositorio podía decirme qué contenía. Yo quería saber qué pasaba con los datos cuando salían de ahí.
+
+## Seguir un dato de principio a fin
+
+Usaba Cursor principalmente desde el chat. Le pedí que me guiara por un flujo de datos entre repositorios. Seguir una sola ruta me daba un motivo para abrir el siguiente repositorio. En cada punto de conexión podía detenerme y preguntar qué esperaba recibir el otro componente.
+
+Uno de los repositorios contenía flujos de AWS Step Functions. Cursor me ayudó a entender la relación entre los estados y las condiciones que determinaban el siguiente paso. Conseguir la lista de estados era sencillo. Lo interesante era descubrir por qué una ejecución podía saltarse uno de ellos.
+
+## Una explicación convincente podía estar equivocada
+
+Cursor inventaba detalles. Tuve que verificar cada afirmación. Ante una bifurcación, quería que mis notas respondieran una pregunta precisa: ¿qué valor provoca esta transición y dónde puedo comprobarlo?
+
+Imagina un flujo que comprueba si existe un campo. Un resumen podría decir que comprueba si su valor es verdadero. Si el campo existe y vale falso, las dos explicaciones predicen rutas distintas. Es un ejemplo ilustrativo de la diferencia que busco, sin revelar detalles del flujo interno.
+
+## Qué conservé
+
+Le pedí a Cursor que documentara los hallazgos en archivos Markdown. Los guardé en una bóveda personal de Obsidian en mi equipo. Así podía retomar un flujo sin reconstruir una conversación larga.
+
+Entonces surgió otra pregunta. ¿Qué pasa cuando lo que aprendo mañana cambia mi interpretación de las notas de hoy? En abril probé a [mantener una wiki con modelos de lenguaje](/es/blog/case-studies/obsidian-llm-wiki).

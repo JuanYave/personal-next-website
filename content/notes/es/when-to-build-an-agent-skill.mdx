@@ -1,0 +1,22 @@
+---
+title: "¿Cuándo vale la pena crear una habilidad para un agente de IA?"
+summary: "Cuando repito una instrucción, me pregunto qué parte requiere criterio y cuál podría verificar con una prueba."
+language: "es"
+tags: ["ai","workflow"]
+featured: false
+slug: "when-to-build-an-agent-skill"
+---
+
+En mi [CLI de revisión local](/es/blog/case-studies/unified-review-cli), Codex y Claude comparten instrucciones base y cada uno usa su propia habilidad de revisión. Ambos entregan hallazgos en un formato Markdown común. Es un buen ejemplo para decidir dónde colocar cada responsabilidad.
+
+## Una revisión, tres tipos de trabajo
+
+- **Instrucciones compartidas.** Definir qué cuenta como hallazgo y qué prioridades se permiten. El revisor debe saber quién leerá el resultado.
+- **Habilidad del revisor.** Darle al agente un método para rastrear un posible defecto desde la línea modificada hasta una consecuencia observable.
+- **Comprobación determinista.** Un analizador puede rechazar cualquier prioridad distinta de P1, P2 o P3. Usar otro modelo para comprobar esas tres cadenas sería una forma extraña de gastar el presupuesto de revisión.
+
+Así repartiría las responsabilidades en una futura auditoría de la herramienta. También sirve para detectar instrucciones que se han ido acumulando en el lugar equivocado.
+
+## Probar la habilidad con un caso difícil
+
+Elegiría un cambio que parece sospechoso de forma aislada, pero que es seguro porque quien llama a la función ya garantiza la condición necesaria. ¿El revisor examina esa llamada antes de comentar? Una habilidad útil debería ayudar al agente a decidir cuándo guardar silencio.

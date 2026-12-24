@@ -1,0 +1,22 @@
+---
+title: "Cuándo conservaría un monolito"
+summary: "Antes de extraer un servicio quiero saber qué decisiones podrá tomar el equipo de forma independiente después del cambio."
+language: "es"
+tags: ["architecture","microservices"]
+featured: false
+slug: "when-to-keep-a-monolith"
+---
+
+Ya me tocó [liderar una transición hacia servicios](/es/blog/case-studies/monolith-to-services-playbook). En la próxima revisión de diseño preguntaría si la separación propuesta cambia nuestra forma de publicar versiones.
+
+## Probar el límite con un cambio real
+
+Pensemos en el cálculo de precios y la confirmación de compra. Tomemos una regla de descuento reciente y dibujemos los cambios en ambos lados. ¿Puede el módulo de precios publicar la regla mientras sigue funcionando la versión anterior del proceso de compra? Si mañana cambian los precios, ¿podremos explicar qué importe aceptó el cliente?
+
+Si cada regla obliga a coordinar despliegues y ambos módulos modifican los mismos registros, empezaría por separarlos dentro de la aplicación. Un módulo se encargaría de la cotización y el otro consumiría un resultado documentado. Probaría ambas versiones de ese resultado.
+
+## ¿Qué me haría cambiar de opinión?
+
+Un contrato que pueda evolucionar por separado, un responsable claro y una carga que necesite su propia política de escalamiento harían más atractiva la extracción. Aun así, preguntaría quién resuelve un tiempo de espera agotado a mitad de la compra.
+
+Un buen resultado de este ejercicio podría ser una interfaz de cotización más clara y exactamente el mismo número de despliegues.

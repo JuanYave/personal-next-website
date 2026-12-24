@@ -1,0 +1,22 @@
+---
+title: "Idempotencia cuando se pierde la respuesta"
+summary: "Dos solicitudes idénticas pueden representar un reintento o dos compras legítimas. ¿Qué quería hacer el cliente?"
+language: "es"
+tags: ["apis","architecture"]
+featured: false
+slug: "idempotency-after-timeout"
+---
+
+Supongamos que compro dos ejemplares de un libro. La tienda crea el pedido 41, pero pierdo la conexión. Vuelvo a pulsar el botón. Mañana podría comprar los mismos dos libros para otra persona. Una huella del contenido del carrito no distingue esas intenciones.
+
+## Darle identidad a la operación
+
+Generaría una clave al confirmar la compra y la reutilizaría en los reintentos de esa compra. Una compra nueva recibe otra clave. En el servidor limitaría la clave al cliente y al tipo de operación. Guardaría suficientes datos de la solicitud original para detectar usos incompatibles.
+
+Si el pedido vive en una sola base de datos, guardaría el pedido y la clave en la misma transacción con una restricción de unicidad. Dos intentos simultáneos deben competir por la misma clave. Si primero consulto y después inserto sin protección, ambos pueden avanzar.
+
+## La prueba que me interesa
+
+Corto la respuesta justo después de confirmar la transacción. Al reintentar con la misma clave espero recibir el pedido 41. Si cambio la cantidad con esa clave, espero un conflicto. Si envío la cantidad original con una clave nueva, espero otro pedido.
+
+La prueba cubre la escritura en la base de datos. Un proveedor de pagos externo necesita su propio acuerdo de reintentos. También documentaría cuánto tiempo se conserva la clave para saber cuándo consultar el estado antes de volver a intentar.

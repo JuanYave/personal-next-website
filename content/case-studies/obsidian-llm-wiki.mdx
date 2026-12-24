@@ -1,0 +1,26 @@
+---
+title: "Does my coding agent still read my Obsidian wiki?"
+summary: "I adapted a teammate’s starter repository to maintain engineering context across features. A good answer alone can’t tell me whether the agent used it."
+language: "en"
+tags: ["ai","workflow"]
+featured: false
+slug: "obsidian-llm-wiki"
+---
+
+By mid-April 2026, my [onboarding notes](/en/blog/case-studies/tracing-a-codebase-with-cursor) had company. I had architectural context, a glossary, documentation and my own research and plans for features. When I started a new task, I wanted to carry forward what I'd already learned.
+
+## Starting from a teammate’s example
+
+I adopted [Andrej Karpathy’s LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) through a starter repository a teammate had put together. I forked it and changed the organization of the notes to fit my work. Obsidian was where I read them. I used both Codex and Claude Code to maintain the wiki, depending on the model I was working with.
+
+The distinction that mattered to me was how long a piece of information should live. A glossary entry can help across many features. A plan describes what I intend to do for one feature. If a future agent reads a plan as a description of the running system, I’ve given it a confident head start in the wrong direction.
+
+## A question I still have
+
+I still give the wiki to my agent as context before starting a feature. Newer models often understand the assignment so well that I sometimes wonder whether they even open the wiki. I haven't confirmed that suspicion. The repository itself might contain enough information to reach the same answer.
+
+## How I’d check
+
+I'd use a small example project with a deliberately ambiguous term. In the wiki alone, I'd explain which of two plausible meanings the team chose. Then I'd run the same task in fresh sessions with and without the wiki, keeping the model and repository fixed.
+
+I'd inspect the file reads where available, then compare the decisions. Opening the right note and using it correctly are two separate questions. That distinction matters more to me than whether the agent can repeat the glossary.

@@ -1,0 +1,22 @@
+---
+title: "What happens when a message is processed twice?"
+summary: "The most revealing time to stop a consumer is just after it commits and just before it acknowledges delivery."
+language: "en"
+tags: ["event-driven","architecture"]
+featured: false
+slug: "duplicate-message-delivery"
+---
+
+Imagine a consumer that adds loyalty points when an order ships. It credits the account, commits the transaction and crashes. The broker delivers the message again. Both attempts received a perfectly valid event.
+
+## Where I’d put the receipt
+
+For a local balance update, I'd store a processing receipt and the points entry in the same database transaction. A unique key on the consumer and event ID lets the second attempt recognize the committed work. I'd acknowledge delivery only after commit.
+
+Now change one detail. The producer emits two different event IDs for the same shipment. The receipt allows both. If the rule is one credit per shipment, the ledger also needs to enforce that business rule.
+
+## The test that exposes the difference
+
+Deliver the same event twice. Then deliver a second event describing the same shipment. Finally, ship another parcel from the same order. The first two tests catch duplicate credits. The third catches a deduplication key that's too broad.
+
+The choice between order ID and shipment ID belongs in the business requirements. The broker can't make it for us.

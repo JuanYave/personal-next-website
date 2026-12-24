@@ -1,0 +1,24 @@
+---
+title: "The export is late and every endpoint is green"
+summary: "Monitoring can tell me which promise I broke. What would I need to explain one slow export?"
+language: "en"
+tags: ["observability","debugging"]
+featured: false
+slug: "monitoring-and-observability"
+---
+
+Imagine an export endpoint that acknowledges every request quickly. The alert watches HTTP errors and latency. Meanwhile, customers wait an hour for their files.
+
+## Monitor the promise
+
+I'd track time from acceptance to file availability, plus the age of the oldest unfinished job. Measuring only completed exports has a nasty blind spot. If the worker stops entirely, no new slow completions enter the chart.
+
+An alert on overdue work gives someone a reason to investigate. It still leaves several plausible explanations.
+
+## Follow one export
+
+For a single job, I'd want the acceptance time, queue entry, worker start, attempt count and storage completion. A job that spends most of its life waiting for a worker sends me down a different path from one that repeatedly fails while uploading.
+
+I'd keep the job identifier in structured logs or traces so I can follow it across those steps. For aggregate metrics I'd use bounded categories such as queue and outcome.
+
+My check for the dashboard is simple. Pause the worker in a test environment. Can I see the accumulating delay before anyone resumes it?

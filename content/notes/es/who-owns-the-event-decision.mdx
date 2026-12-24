@@ -1,0 +1,24 @@
+---
+title: "¿Quién toma la decisión en una arquitectura basada en eventos?"
+summary: "Una cancelación puede provocar un reembolso, un correo y un ajuste de inventario. ¿Qué servicio decide cuánto dinero devolver?"
+language: "es"
+tags: ["event-driven","architecture"]
+featured: false
+slug: "who-owns-the-event-decision"
+---
+
+Imaginemos tres consumidores de un evento de cancelación. El almacén libera existencias. Facturación calcula el reembolso. El servicio de notificaciones envía un correo.
+
+Después alguien pide que el correo incluya el importe del reembolso. Parece sencillo copiar una pequeña fórmula en el código que prepara el mensaje. Con el primer reembolso parcial ya tenemos dos lugares donde interpretar la misma política.
+
+## Separar las decisiones
+
+Dejaría que el servicio de pedidos indique qué artículos se cancelaron. Facturación calcula el reembolso y registra el importe y la moneda. El correo que promete una cantidad concreta espera esa decisión.
+
+Si el cliente necesita confirmación inmediata, el primer mensaje puede reconocer la cancelación y explicar que el reembolso sigue pendiente. Así la persona que espera entiende en qué punto está el proceso.
+
+## Probar el intervalo
+
+Retrasa el evento de facturación. ¿Qué ve el cliente? Luego vuelve a entregarlo. ¿Recibe dos veces el mismo correo?
+
+Estas preguntas me ayudan a saber si el sistema tiene un estado intermedio útil y si el servicio de notificaciones puede [reconocer una entrega repetida](/es/blog/notes/duplicate-message-delivery).

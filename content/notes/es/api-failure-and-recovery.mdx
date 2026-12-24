@@ -1,0 +1,26 @@
+---
+title: "Cómo diseñar una API que explique cómo recuperarse de una falla"
+summary: "Una importación falla después de guardar algunas filas. ¿Qué puede hacer el cliente sin poner en riesgo los datos?"
+language: "es"
+tags: ["apis","design"]
+featured: false
+slug: "api-failure-and-recovery"
+---
+
+Imagina que envías un archivo con registros de clientes a una API de importación. La respuesta dice «falló». ¿La validación rechazó todo el archivo? ¿El proceso guardó algunas filas antes de detenerse? La decisión de reenviar el archivo cambia según la respuesta.
+
+## Darle al cliente algo que pueda consultar
+
+Al aceptar la importación devolvería un identificador de operación. Un recurso de estado podría exponer tres datos:
+
+- La fase actual y si el proceso sigue activo.
+- Las filas que ya se guardaron, identificadas mediante claves estables.
+- La siguiente acción permitida, como corregir las filas rechazadas o reanudar la misma tarea.
+
+Un contador puede engañar. Si las filas se procesan en paralelo, las diez que se guardaron podrían ser distintas de las primeras diez del archivo.
+
+## Perder la primera respuesta
+
+¿Qué pasa si el cliente nunca recibe el identificador de operación? Le permitiría recuperar la tarea original al reenviar la misma solicitud con su [clave de idempotencia](/es/blog/notes/idempotency-after-timeout).
+
+Terminaría la revisión del diseño con un ejercicio. Le daría a alguien únicamente las respuestas documentadas y le pediría completar la importación sin consultar nuestros registros internos. Cada vez que tenga que adivinar algo, habrá que mejorar el contrato.
