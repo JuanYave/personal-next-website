@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Bot, Cloud, Network, Server, Webhook, FileText, Layers, MessagesSquare, Workflow } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Bot, Cloud, Network, Server, Webhook, FileText, Layers, GitPullRequest } from "lucide-react";
 import { translations } from "@/data/translations";
 import { getEntries } from "@/lib/content";
 import LegacyAnchor from "./LegacyAnchor";
@@ -18,9 +18,9 @@ export async function generateMetadata({params}: PageProps) {
 }
 
 const selections = [
+  { slug: "slack-events-to-api-and-mcp", Icon: Server, en: "MCP servers", es: "Servidores MCP" },
+  { slug: "unified-review-cli", Icon: GitPullRequest, en: "AI code review", es: "Revisión de código con IA" },
   { slug: "monolith-to-services-playbook", Icon: Boxes, en: "Microservices", es: "Microservicios" },
-  { slug: "delegated-slack-messaging", Icon: MessagesSquare, en: "Authorization", es: "Autorización" },
-  { slug: "reviewing-ai-transaction-tags", Icon: Workflow, en: "AI workflows", es: "Flujos con IA" },
 ];
 
 export default async function Home({ params }: PageProps) {
@@ -175,7 +175,7 @@ export default async function Home({ params }: PageProps) {
           </div>
           <div className={styles.cards}>
             {selections.map(({ slug, Icon, ...label }) => {
-              const entry = cases.find(item => item.featured && item.slug === slug);
+              const entry = cases.find(item => item.slug === slug);
               return entry && (
                 <Link key={slug} href={base + "/blog/case-studies/" + slug}>
                   <div><Icon size={22} />{label[lang]}<ArrowUpRight size={20} /></div>
