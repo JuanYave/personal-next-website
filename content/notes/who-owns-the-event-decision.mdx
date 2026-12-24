@@ -1,0 +1,26 @@
+---
+title: "Who owns the decision in an event-driven system?"
+summary: "A cancellation can trigger a refund, an email and a stock adjustment. Which service decides how much money to return?"
+timelineMonth: "2026-04"
+monthPart: "late"
+language: "en"
+tags: ["event-driven","architecture"]
+featured: false
+slug: "who-owns-the-event-decision"
+---
+
+Suppose three consumers subscribe to an order cancellation. The warehouse releases stock. Billing calculates a refund. Notifications sends an email.
+
+Then someone asks for the email to include the refund amount. It’s tempting to copy a small calculation into the notification handler. The first partial refund gives us two places to interpret the same policy.
+
+## Separate the decisions
+
+I'd let the order service say which items were cancelled. Billing owns the refund calculation and records the amount and currency. The email that promises a specific amount waits for the billing decision.
+
+If customers need immediate confirmation, the first message can acknowledge the cancellation and explain that the refund is pending. That wording makes the workflow visible to the person waiting for it.
+
+## Test the gap
+
+Delay the billing event. What does the customer see? Then replay it. Does the customer receive the same email twice?
+
+These questions tell me whether the system has a useful intermediate state and whether the notification handler can [recognize a repeated delivery](/en/blog/notes/duplicate-message-delivery).

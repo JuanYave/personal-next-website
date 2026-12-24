@@ -1,0 +1,25 @@
+---
+title: "La exportación se retrasa y todos los endpoints están en verde"
+summary: "El monitoreo puede avisarme qué compromiso incumplí. ¿Qué datos necesito para explicar una exportación lenta?"
+timelineMonth: "2026-02"
+language: "es"
+tags: ["observability","debugging"]
+featured: false
+slug: "monitoring-and-observability"
+---
+
+Imagina un endpoint que acepta rápidamente cada solicitud de exportación. La alerta vigila errores HTTP y latencia. Mientras tanto, los clientes esperan una hora para recibir sus archivos.
+
+## Monitorear el compromiso
+
+Mediría el tiempo entre la aceptación y la disponibilidad del archivo, además de la antigüedad de la tarea pendiente más vieja. Si solo mido exportaciones terminadas, tengo un punto ciego. Cuando el procesador se detiene por completo, la gráfica deja de recibir muestras de trabajos lentos.
+
+Una alerta por tareas vencidas da un motivo para investigar. Todavía hay varias explicaciones posibles.
+
+## Seguir una exportación
+
+Para una tarea concreta quiero conocer la hora de aceptación, la entrada en la cola, el inicio del procesamiento, el número de intentos y el fin de la carga al almacenamiento. Una tarea que pasa casi todo el tiempo en espera exige investigar algo distinto de otra que falla repetidamente al subir el archivo.
+
+Guardaría el identificador en registros estructurados o trazas para seguir cada paso. En las métricas agregadas usaría categorías de valores limitados, como la cola y el resultado.
+
+Mi prueba para el tablero es sencilla. Detengo el procesamiento en un entorno de pruebas. ¿Puedo ver cómo se acumula el retraso antes de reanudarlo?

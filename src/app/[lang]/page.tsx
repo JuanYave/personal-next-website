@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Bot, Cloud, Network, Server, Webhook, FileText, Layers, MessagesSquare, Workflow } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Bot, Cloud, Network, Server, Webhook, FileText, Layers, GitPullRequest } from "lucide-react";
 import { translations } from "@/data/translations";
 import { getEntries } from "@/lib/content";
 import LegacyAnchor from "./LegacyAnchor";
@@ -18,9 +18,9 @@ export async function generateMetadata({params}: PageProps) {
 }
 
 const selections = [
+  { slug: "slack-events-to-api-and-mcp", Icon: Server, en: "MCP servers", es: "Servidores MCP" },
+  { slug: "unified-review-cli", Icon: GitPullRequest, en: "AI code review", es: "Revisión de código con IA" },
   { slug: "monolith-to-services-playbook", Icon: Boxes, en: "Microservices", es: "Microservicios" },
-  { slug: "delegated-slack-messaging", Icon: MessagesSquare, en: "Authorization", es: "Autorización" },
-  { slug: "reviewing-ai-transaction-tags", Icon: Workflow, en: "AI workflows", es: "Flujos con IA" },
 ];
 
 export default async function Home({ params }: PageProps) {
@@ -40,8 +40,8 @@ export default async function Home({ params }: PageProps) {
         ? "Desarrollo servidores MCP que conectan asistentes de IA con herramientas y datos de backend."
         : "I build MCP servers that connect AI assistants to backend tools and data.",
       reading: {
-        href: base + "/blog/notes/mcp-events",
-        label: es ? "Leer la nota sobre MCP Events" : "Read my MCP Events note",
+        href: base + "/blog/case-studies/slack-events-to-api-and-mcp",
+        label: es ? "Cómo creé un servidor MCP sobre una API" : "How I built an MCP server on top of an API",
       },
     },
     {
@@ -51,8 +51,8 @@ export default async function Home({ params }: PageProps) {
         ? "Diseño APIs con contratos claros para que las aplicaciones puedan evolucionar sin romper sus integraciones."
         : "I design APIs with clear contracts so applications can evolve without breaking existing integrations.",
       reading: {
-        href: base + "/blog/notes/backend-systems-age-through-interfaces",
-        label: es ? "Cómo envejecen los contratos de las APIs" : "How API contracts age",
+        href: base + "/blog/notes/api-or-mcp",
+        label: es ? "¿Cuándo basta con una API y cuándo añadir MCP?" : "When is an API enough, and when should I add MCP?",
       },
     },
     {
@@ -62,8 +62,10 @@ export default async function Home({ params }: PageProps) {
         ? "Defino las responsabilidades de cada servicio y uso eventos y colas de mensajes para coordinar su trabajo."
         : "I define service boundaries and use events and message queues to coordinate work across services.",
       reading: {
-        href: base + "/blog/case-studies/delegated-slack-messaging",
-        label: es ? "Cómo funcionan las aprobaciones en Slack" : "How Slack approvals work",
+        href: base + "/blog/notes/duplicate-message-delivery",
+        label: es
+          ? "¿Qué pasa cuando un mensaje se procesa dos veces?"
+          : "What happens when a message is processed twice?",
       },
     },
     {
@@ -173,7 +175,7 @@ export default async function Home({ params }: PageProps) {
           </div>
           <div className={styles.cards}>
             {selections.map(({ slug, Icon, ...label }) => {
-              const entry = cases.find(item => item.featured && item.slug === slug);
+              const entry = cases.find(item => item.slug === slug);
               return entry && (
                 <Link key={slug} href={base + "/blog/case-studies/" + slug}>
                   <div><Icon size={22} />{label[lang]}<ArrowUpRight size={20} /></div>

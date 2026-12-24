@@ -1,0 +1,30 @@
+---
+title: "Learning a codebase with Cursor, one data flow at a time"
+summary: "A guided tour across Django, Node.js and infrastructure repositories gave me a map. I still had to verify every turn."
+timelineMonth: "2026-03"
+monthPart: "late"
+language: "en"
+tags: ["ai","architecture","debugging"]
+featured: false
+slug: "tracing-a-codebase-with-cursor"
+---
+
+In late March 2026, I was getting up to speed in a new job. The system I needed to understand crossed several repositories. Some contained Django applications, others ran on Node.js, and others described infrastructure. Reading each README could tell me what lived in a repository. I wanted to know what happened when data left it.
+
+## Following one piece of data
+
+I used Cursor mainly through chat and asked it to walk me through a data flow across repositories. Following a single path gave me a reason to open the next repository. I could pause at a handoff and ask what the receiving component expected.
+
+One repository contained AWS Step Functions workflows. Cursor helped me understand how the states fit together and which conditions determined the next step. A list of states would have been easy to collect. The useful part was understanding why an execution might skip one of them.
+
+## A convincing explanation could still be wrong
+
+Cursor hallucinated details. I had to double-check every assertion. For a conditional branch, the question I wanted my notes to answer was precise: which value causes this transition, and where can I check that?
+
+Imagine a workflow that checks whether a field exists. A summary might say it checks whether the field is true. Give it a record where the field exists and is false, and those two explanations predict different paths. That's an illustration of the distinction I look for, not a detail from the internal workflow.
+
+## What I kept
+
+I asked Cursor to write Markdown files documenting the discoveries and kept them in a personal, local Obsidian vault. I could return to a flow without reconstructing a long chat.
+
+That raised my next problem. What happens when I learn something tomorrow that changes how I understand the notes I wrote today? In April I tried [maintaining an LLM wiki](/en/blog/case-studies/obsidian-llm-wiki).

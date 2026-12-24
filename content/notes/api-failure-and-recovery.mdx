@@ -1,0 +1,27 @@
+---
+title: "Designing an API that tells callers how to recover"
+summary: "An import fails after some rows have been saved. What can a client safely do next?"
+timelineMonth: "2026-06"
+language: "en"
+tags: ["apis","design"]
+featured: false
+slug: "api-failure-and-recovery"
+---
+
+Imagine sending a file of customer records to an import API. The response says “failed.” Did validation reject the whole file? Did the worker save the first rows before stopping? Replaying the file is a different decision in each case.
+
+## Give the caller something to inspect
+
+I'd return an operation ID when the import is accepted. A status resource could expose three pieces of information:
+
+- The current phase and whether the worker is still running.
+- Which rows have committed, identified by stable row keys.
+- The next supported action, such as correcting rejected rows or resuming the same job.
+
+A count alone can mislead. If workers process rows in parallel, ten saved rows need not be the first ten in the file.
+
+## Lose the first response
+
+What if the caller never receives the operation ID? I'd let it recover the original job by resubmitting the same request with its [idempotency key](/en/blog/notes/idempotency-after-timeout).
+
+My design review ends with a small exercise. Hand someone only the documented responses and ask them to finish the import without access to our logs. Wherever they have to guess, the contract needs more work.

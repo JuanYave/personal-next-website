@@ -1,0 +1,48 @@
+---
+title: "Más allá de Slack: una API y un servidor MCP para el mismo servicio"
+summary: "Una aplicación externa necesitaba iniciar acciones que dependían de Slack. Un mes después, usé la misma API para crear un servidor MCP y retomé el contexto del proyecto en mi wiki de Obsidian."
+timelineMonth: "2026-10"
+language: "es"
+tags: ["apis", "mcp", "slack", "workflow"]
+featured: true
+slug: "slack-events-to-api-and-mcp"
+---
+
+La petición del equipo de negocio era fácil de explicar. Necesitaban usar un servicio existente sin abrir Slack.
+
+El servicio ya sabía ejecutar las acciones. Lo que lo ataba a Slack era la forma de iniciarlas. Una persona interactuaba con la interfaz y el servicio recibía los eventos correspondientes a través de Socket Mode de Slack. Una aplicación externa necesitaba una forma de solicitar esas mismas acciones.
+
+## Septiembre de 2026 — De la interacción al contrato de la API
+
+Mi primera tarea fue implementar una API para esa aplicación. Empecé por revisar el código que procesaba los eventos de Slack. Para cada acción incluida en el alcance tenía que responder dos preguntas: ¿qué información recibía el servicio a través de la interacción y qué datos tendría que enviar la aplicación externa para obtener el mismo comportamiento?
+
+Pensemos en la selección de un elemento en una interfaz. La aplicación ya sabe qué elemento eligió la persona. Quien consume una API necesita una forma de identificarlo. Esa distinción me ayudó a pensar qué datos debían formar parte del esquema de la solicitud.
+
+Definí el esquema y los endpoints para las acciones relevantes, reproduje el comportamiento de los eventos de Slack y usé una clave de servicio para autenticar a la aplicación que hacía las llamadas. Entregamos la API en septiembre.
+
+## Octubre — Un segundo consumidor
+
+El siguiente encargo fue desarrollar un servidor MCP (Model Context Protocol) sobre la API. Un nuevo gateway interno permitiría acceder al servidor desde las cuentas empresariales de ChatGPT y Claude.
+
+El trabajo de septiembre me dio un punto de partida. Podía vincular cada herramienta MCP con una operación de la API. La pregunta pasó de «¿Qué información le da Slack al servicio?» a «¿Qué datos necesita enviar un asistente para invocar esta operación?».
+
+Así se podían describir las dos rutas de acceso a la API:
+
+- **Aplicación externa** → API → servicio existente
+- **ChatGPT o Claude** → gateway interno → servidor MCP → API → servicio existente
+
+La segunda ruta también implicaba preparar un proyecto nuevo. Creé desde cero el repositorio del servidor MCP y configuré GitHub Actions, HCP Terraform y AWS. Ya tenía un contrato de API que podía reutilizar y estaba aprendiendo a trabajar con el nuevo gateway.
+
+## El contexto que conservé en Obsidian
+
+En abril había [adaptado una wiki de LLM en Obsidian](/es/blog/case-studies/obsidian-llm-wiki). Estos dos encargos me dieron una razón concreta para mantenerla al día.
+
+En septiembre la usé para investigar cómo procesaba el servicio los eventos de Slack, planear el trabajo de la API y dividirlo en tareas. En octubre pude retomar ese contexto durante el desarrollo y combinarlo con mi investigación sobre GitHub Actions, Terraform y la documentación del nuevo gateway.
+
+Lo más útil fue conectar dos tipos de conocimiento. La documentación del gateway podía explicarme cómo conectar un servidor. Mi investigación de septiembre podía recordarme por qué existía una operación y qué comportamiento quería conservar. Necesitaba ambas cosas para trabajar en una misma herramienta.
+
+## Cómo trabajaba antes de repartir funciones entre agentes
+
+En esa época daba instrucciones mediante prompts y revisaba personalmente los resultados. Consultaba la wiki durante la investigación, la planeación, la creación de tareas y la implementación. Yo decidía qué pedir a continuación y comprobaba el resultado antes de avanzar.
+
+En noviembre empecé a explorar el uso de [agentes distintos para programar, revisar y verificar requisitos](/es/blog/notes/agent-driven-development). Hoy le plantearía a un revisor la pregunta que conecta ambos meses: si quiero realizar la misma acción desde Slack, una aplicación externa o un asistente, ¿puedo seguir cada recorrido hasta comprobar que el servicio se comporta igual?

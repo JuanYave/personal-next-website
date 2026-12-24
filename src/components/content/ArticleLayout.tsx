@@ -1,4 +1,5 @@
 "use client";
+import ArticleDate from "./ArticleDate";
 import { useLanguage } from "../language/language-provider";
 import { topic } from "@/lib/topics";
 import PrototypeFlow from "./PrototypeFlow";
@@ -42,19 +43,7 @@ export default function ArticleLayout({
             <div className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.2em] text-muted">
               <span>{lang.toUpperCase()}</span>
               <span className="h-1 w-1 rounded-full bg-border" />
-              {entry.researchPeriod && (
-                <span className="normal-case tracking-normal text-sm">
-                  {es ? "Investigación" : "Research"}: {entry.researchPeriod}
-                </span>
-              )}
-              {entry.publishedAt && <><time dateTime={entry.publishedAt}>
-                {new Date(entry.publishedAt).toLocaleDateString(language, {
-                  year: "numeric",
-                  timeZone: "UTC", month: "long",
-                  day: "numeric",
-                })}
-              </time>
-              <span className="h-1 w-1 rounded-full bg-border" /></>}
+              <ArticleDate entry={entry} />
               <span>{entry.readingTime} {es ? "min de lectura" : "min read"}</span>
             </div>
 

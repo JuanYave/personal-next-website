@@ -1,0 +1,29 @@
+---
+title: "Cómo comparto el contexto de un proyecto entre agentes de programación con una wiki de LLM"
+summary: "Adapté el repositorio inicial de un compañero para conservar contexto entre tareas. Una buena respuesta por sí sola no me dice si el agente consultó la wiki."
+timelineMonth: "2026-04"
+monthPart: "mid"
+language: "es"
+tags: ["ai","workflow"]
+featured: false
+slug: "obsidian-llm-wiki"
+---
+
+A mediados de abril de 2026 ya tenía mucho más que mis [notas de incorporación](/es/blog/case-studies/tracing-a-codebase-with-cursor). Había reunido contexto de arquitectura, un glosario, documentación y mis propios planes e investigaciones para las funcionalidades que me asignaban. Quería aprovechar ese trabajo al empezar la siguiente tarea.
+
+## El ejemplo de un compañero
+
+Adopté el [patrón LLM Wiki de Andrej Karpathy](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) a partir de un repositorio que había preparado un compañero. Hice un fork y adapté la estructura de las notas a mi forma de trabajar. Las leía en Obsidian. Para mantener la wiki usaba Codex o Claude Code, según el modelo con el que estuviera trabajando.
+
+Me interesaba distinguir cuánto tiempo conserva su validez cada dato. Una definición del glosario puede servir para muchas funcionalidades. Un plan describe lo que pretendo hacer en una de ellas. Si otro agente interpreta ese plan como una descripción del sistema actual, empezará la tarea con una idea equivocada que parece bien documentada.
+En septiembre y octubre puse en práctica esa forma de trabajar al [crear una API y un servidor MCP para un servicio que dependía de Slack](/es/blog/case-studies/slack-events-to-api-and-mcp).
+
+## Una duda que sigo teniendo
+
+Antes de empezar una funcionalidad todavía le doy la wiki al agente como contexto. Los modelos más recientes suelen entender tan bien la tarea que a veces me pregunto si siquiera abren la wiki. No lo he comprobado. Quizá el propio repositorio contenga información suficiente para llegar a la misma respuesta.
+
+## Cómo lo comprobaría
+
+Usaría un proyecto pequeño con un término ambiguo a propósito. Solo en la wiki explicaría cuál de dos significados plausibles eligió el equipo. Después repetiría la tarea en sesiones nuevas, con la wiki y sin ella, manteniendo el mismo modelo y repositorio.
+
+Revisaría qué archivos leyó el agente cuando hubiera un registro disponible y compararía las decisiones. Abrir la nota correcta y aplicar bien su contenido son dos preguntas distintas. Esa diferencia me interesa más que comprobar si el agente sabe repetir el glosario.

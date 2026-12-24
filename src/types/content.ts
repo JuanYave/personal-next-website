@@ -6,6 +6,8 @@ export type ContentFrontmatter = {
   title: string;
   summary: string;
   publishedAt?: string;
+  timelineMonth?: string;
+  monthPart?: "early" | "mid" | "late";
   researchPeriod?: string;
   language: "en" | "es";
   tags: string[];

@@ -1,0 +1,32 @@
+---
+title: "When is an API enough, and when would I add MCP?"
+summary: "A scheduled job and a coding assistant both need the status of a failed import. I’d give them different ways to ask the same backend."
+timelineMonth: "2026-10"
+monthPart: "late"
+language: "en"
+tags: ["apis", "mcp", "architecture"]
+featured: false
+slug: "api-or-mcp"
+---
+
+In September I built an API so an external application could trigger actions that had previously started in Slack. In October I [built an MCP server on top of that API](/en/blog/case-studies/slack-events-to-api-and-mcp). The second request made me think about a question I’d ask before adding another interface: **who decides which operation to call?**
+
+## When the caller already knows the steps
+
+Imagine a nightly job that checks import 42. It knows the identifier, the endpoint and what to do with each status. I’d have it call `GET /imports/42` directly. I can test how it handles a timeout or a failed import without introducing a tool selection step.
+
+I'd make the same choice if an AI model wrote the summary at the end of the job. The application still decides what to fetch.
+
+## When several assistants need the same capability
+
+Now imagine someone asking, “Why did yesterday’s customer import fail?” They know the date and the dataset. They don’t know the import ID.
+
+I could build a function for one assistant that looks up the run and fetches its errors. If I wanted several compatible clients to discover and invoke that same function, I’d consider exposing it as an MCP tool. The [Model Context Protocol architecture](https://modelcontextprotocol.io/docs/learn/architecture) describes how clients list tools, inspect their inputs and call them.
+
+I’d start with a read-only tool like `diagnose_import`. It could accept a dataset and a date. If two runs match, it should return both candidates and let the caller clarify. Silently choosing the most recent run could produce a perfectly accurate explanation of the wrong failure.
+
+## Where I’d draw the line
+
+“Why did it fail?” and “Run it again” are separate requests. I’d keep retries in a separate operation and have the backend enforce permissions and [handle duplicate requests](/en/blog/notes/idempotency-after-timeout) regardless of how the call arrived.
+
+My threshold for adding MCP is whether sharing a tool across clients saves enough integration work to justify maintaining another interface. For one predictable workflow, I’d keep the direct API call.

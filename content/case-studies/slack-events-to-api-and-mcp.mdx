@@ -1,0 +1,48 @@
+---
+title: "Beyond Slack: building an API and an MCP server for the same service"
+summary: "An external app needed to trigger actions that started in Slack. A month later, I used the same API to build an MCP server, carrying the project context forward in my LLM wiki."
+timelineMonth: "2026-10"
+language: "en"
+tags: ["apis", "mcp", "slack", "workflow"]
+featured: true
+slug: "slack-events-to-api-and-mcp"
+---
+
+The business request was simple to describe. People needed to use an existing service without opening Slack.
+
+The service already knew how to perform the actions. What tied it to Slack was how those actions started. Someone interacted with the interface, and the service received the corresponding events through Slack’s Socket Mode. An external application needed a way to ask for the same work.
+
+## September 2026 — Turning an interaction into an API contract
+
+My first task was to implement an API for that application. I worked backward from the Slack event handlers. For each action in scope, I had to answer two questions: what information did the service get from the interaction, and what would the external caller need to supply to get the same behavior?
+
+Consider a selection in a UI. The application already knows which item the user selected. An API caller needs a way to identify that item. That distinction was a useful way to think about what belonged in the request schema.
+
+I defined the schema and endpoints around the relevant actions, reproduced the behavior of the Slack events and used a service key to authenticate the calling application. We delivered the API in September.
+
+## October — A second caller
+
+The next request was to build a Model Context Protocol (MCP) server on top of the API. A new internal gateway would make the server available to enterprise users of ChatGPT and Claude.
+
+The September work gave me a place to start. I could trace an MCP tool back to an API operation. The question had shifted from “What does Slack tell the service?” to “What does an assistant need to supply to call this operation?”
+
+The two routes into the API were now easy to describe:
+
+- **External application** → API → existing service
+- **ChatGPT or Claude** → internal gateway → MCP server → API → existing service
+
+The second route also meant setting up a new project. I created the MCP server repository from scratch and configured GitHub Actions, HCP Terraform and AWS. I had an API contract I could reuse and a gateway I was learning for the first time.
+
+## What I carried forward in Obsidian
+
+In April, I’d [adapted an LLM wiki in Obsidian](/en/blog/case-studies/obsidian-llm-wiki). These two assignments gave me a concrete reason to keep it current.
+
+In September I used it to research how the service handled Slack events, plan the API work and break it into tasks. In October I could bring that context into development alongside my research on GitHub Actions, Terraform and the new gateway documentation.
+
+The useful connection was between two different kinds of knowledge. The gateway documentation could tell me how to connect a server. My September research could tell me why an operation existed and what behavior I was trying to preserve. I needed both to work on the same tool.
+
+## How I worked before I split up agent roles
+
+At the time, I worked through prompts and reviewed the results myself. I used the wiki throughout research, planning, task creation and implementation. I decided what to ask next and checked the output before moving on.
+
+I started exploring [separate agents for coding, review and requirements checks](/en/blog/notes/agent-driven-development) in November. Looking back, the question I’d give a reviewer on this project is the one that connects both months: if I start with the same intent in Slack, in an external application or in an assistant, can I trace each path to the same service behavior?

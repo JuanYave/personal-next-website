@@ -1,0 +1,28 @@
+---
+title: "La primera pregunta que me hago al diseñar un backend"
+summary: "Reservar una sala parece un problema de calendario hasta que dos personas eligen el último horario disponible."
+timelineMonth: "2026-02"
+language: "es"
+tags: ["architecture","design"]
+featured: false
+slug: "designing-a-backend"
+---
+
+Antes de dibujar los servicios, completaría esta frase: aunque lleguen dos solicitudes al mismo tiempo, el sistema nunca debe confirmar reservas que se traslapen en la misma sala.
+
+Esa regla orienta el diseño. El calendario puede mostrar información ligeramente atrasada. El componente que confirma la reserva necesita una respuesta definitiva.
+
+## Dibujar la secuencia incómoda
+
+1. Dos clientes ven la sala disponible.
+2. Ambos solicitan horarios que se traslapan.
+3. Se confirma una reserva. Falla el envío del correo de confirmación.
+4. El otro cliente sigue esperando.
+
+Protegería la comprobación de horarios y la escritura con una misma garantía de concurrencia. Por ejemplo, una restricción en la base de datos podría rechazar intervalos traslapados para la misma sala. Exigir que la hora de inicio sea única deja pasar una reserva que empieza a la mitad de otra.
+
+## ¿Qué puede esperar?
+
+El segundo cliente necesita una respuesta de conflicto. El primero necesita consultar su reserva confirmada aunque nunca llegue el correo. Una tarea de notificación persistente puede reintentar el envío por separado.
+
+Ahora puedo justificar cada límite del diagrama. La reserva exige consistencia. El envío de correo necesita recuperarse de fallas. El calendario necesita una forma clara de actualizarse.

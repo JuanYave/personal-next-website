@@ -1,0 +1,39 @@
+---
+title: "Dos revisores y un solo PR: mi herramienta local con Codex y Claude"
+summary: "Definí las entradas y el formato Markdown. Codex escribió la herramienta. Decidir cuándo dos observaciones describían un solo problema llevó más tiempo."
+timelineMonth: "2026-05"
+language: "es"
+tags: ["ai","workflow"]
+featured: true
+slug: "unified-review-cli"
+---
+
+En mayo de 2026 quería revisar un pull request desde mi copia local del repositorio sin pegar los cambios en dos conversaciones. Quería proporcionar un solo dato, el número del PR remoto, y leer una sola revisión.
+
+Diseñé los formatos de entrada y salida. Codex escribió todo el código de la herramienta. La decisión que más influyó en el diseño fue qué necesitaba ver antes de enviarle un comentario a otro ingeniero.
+
+## Qué ocurre al ejecutar el comando
+
+1. Ejecuto la herramienta desde el directorio local del repositorio y paso el número del PR. Los agentes obtienen las diferencias de código.
+2. La herramienta inicia `codex` y `claude` en paralelo. Comparten las instrucciones base y cada uno tiene su propia habilidad de revisión.
+3. La herramienta espera ambas revisiones y genera un único documento Markdown. Para los hallazgos definí tres prioridades: P1, P2 y P3.
+
+Aunque se ejecuten en paralelo, hay que esperar al revisor más lento. El formato común me permitió leer los resultados de manera uniforme. Quedaba una pregunta incómoda: ¿cuándo describen dos comentarios el mismo problema?
+
+## ¿Una corrección o dos?
+
+Imagina que un revisor señala que falta una protección contra reintentos en el punto donde se llama a una función. El otro advierte que, dentro de esa función, una solicitud duplicada podría crear un segundo registro. Son líneas y explicaciones diferentes. ¿Bastaría un cambio para resolver ambas observaciones?
+
+Un formato común por sí solo no resuelve esa duda. Los duplicados fueron un problema recurrente durante mucho tiempo. A mediados de diciembre añadí un validador que comprueba los hallazgos y elimina duplicados antes del envío. Sigo revisando personalmente los resultados.
+
+## Cuando la revisión sale de mi equipo
+
+Leo la revisión local antes de decidir si la envío. Con `--submit`, la herramienta usa GitHub CLI para publicar comentarios en las líneas correspondientes del PR. Si encuentra un problema bloqueante, solicita cambios (**Changes requested**). En caso contrario, aprueba el PR (**Approved**).
+
+Ese último detalle cambia el riesgo. Si uno de los revisores falla y no entrega un resultado, quiero saberlo antes de interpretar una lista vacía como una aprobación. Es uno de los escenarios que quiero comprobar en mi próxima auditoría.
+
+## Qué revisaría hoy
+
+Uso la herramienta a diario y la comparto con mis compañeros a través de nuestra CLI. Hace tiempo que no audito las habilidades y los formatos. Quiero compararlos con las funciones de revisión nativas de Codex y Claude Code, convirtiendo sus hallazgos a mi formato Markdown.
+
+Empezaría con los mismos cambios de código, compararía qué problemas pasan la validación y mediría el consumo de tokens. Todavía no sé si simplificar las habilidades permitiría ahorrar tokens sin perder hallazgos útiles.

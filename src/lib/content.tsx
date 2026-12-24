@@ -69,9 +69,14 @@ async function readCollection(collection: ContentCollection, lang: Language): Pr
       })
   );
 
-  // Undated notes follow dated entries without assigning a fictional publication date.
+  // Keep the editorial timeline independent of publication metadata.
+  function timelineKey(entry: ContentEntry) {
+    if (!entry.timelineMonth) return entry.publishedAt ?? "";
+    const order = { early: "01", mid: "15", late: "31" };
+    return entry.timelineMonth + "-" + (entry.monthPart ? order[entry.monthPart] : "31");
+  }
   return entries.sort((a,b) =>
-    (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || a.slug.localeCompare(b.slug)
+    timelineKey(b).localeCompare(timelineKey(a)) || a.slug.localeCompare(b.slug)
   );
 }
 

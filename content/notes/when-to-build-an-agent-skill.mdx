@@ -1,0 +1,23 @@
+---
+title: "What makes an AI skill worth building?"
+summary: "When I repeat an instruction, I ask which part requires judgment and which part I could check with a test."
+timelineMonth: "2026-05"
+language: "en"
+tags: ["ai","workflow"]
+featured: false
+slug: "when-to-build-an-agent-skill"
+---
+
+In my [local review CLI](/en/blog/case-studies/unified-review-cli), Codex and Claude share a base prompt and each uses its own review skill. Both produce findings in a common Markdown format. That gives me a small example for deciding what belongs where.
+
+## One review, three kinds of work
+
+- **Shared instructions.** Define what counts as a finding and which priorities are allowed. The reviewer should know who will read the result.
+- **Reviewer skill.** Give the agent a method for tracing a suspected defect from the changed line to an observable consequence.
+- **Deterministic check.** A parser can reject a priority outside P1, P2 and P3. Asking another model to check those three strings would be a strange use of a review budget.
+
+This is how I'd divide the responsibilities during a future audit of the tool. It’s also a way to spot instructions that have accumulated in the wrong place.
+
+## Give the skill a hard example
+
+I'd try a change that looks suspicious in isolation but is safe because the caller already enforces the precondition. Does the reviewer trace the caller before commenting? A useful skill should help the agent decide when to stay quiet.

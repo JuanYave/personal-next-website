@@ -1,0 +1,39 @@
+---
+title: "Two reviewers, one pull request: my local Codex and Claude CLI"
+summary: "I specified the inputs and a Markdown format. Codex wrote the CLI. Getting two reviewers to agree on what counted as one finding took longer."
+timelineMonth: "2026-05"
+language: "en"
+tags: ["ai","workflow"]
+featured: true
+slug: "unified-review-cli"
+---
+
+In May 2026 I wanted to review a pull request from my local checkout without copying a diff into two conversations. The input I wanted to supply was the remote PR number. The output I wanted to read was one review.
+
+I designed the input and output formats. Codex wrote all the implementation code. My most consequential design choice was deciding what I wanted to see before I sent a comment to another engineer.
+
+## What happens when I run it
+
+1. I run the custom CLI in the local repository and pass the PR number. The agents obtain the diff.
+2. The CLI starts `codex` and `claude` in parallel. Both use the same base prompt. Each has its own review skill.
+3. The CLI waits for both reviews and produces one Markdown artifact. My findings format uses three priorities: P1, P2 and P3.
+
+Running in parallel still means waiting for the slower reviewer. The shared format gave me a consistent way to read the results. It left an awkward question: when do two comments describe the same problem?
+
+## One fix or two?
+
+Imagine one reviewer flags a missing retry guard at a call site. The other warns that a duplicate request could create a second record inside the called function. Different lines, different wording. Would a single change address both concerns?
+
+That's the kind of judgment a common format can't make by itself. Duplicate findings were a recurring problem for a long time. In mid-December I added a validator to check and deduplicate findings before submission. I still review the findings myself.
+
+## The moment the review leaves my machine
+
+I inspect the local review before choosing to submit. With `--submit`, the CLI uses GitHub CLI to post inline comments for the author. A blocking finding results in **Changes requested**. Otherwise the review is **Approved**.
+
+That last detail changes the stakes. If a reviewer fails to return a result, I'd want to know that before interpreting an empty list as approval. It's a failure path I want to check in my next audit.
+
+## What I’d revisit
+
+I use the CLI daily and share it with teammates through our custom tooling. It's been a while since I audited the skills and formats. I'd like to compare them with the native review capabilities of Codex and Claude Code, translating their findings into my Markdown format.
+
+I'd start with the same set of diffs, compare which issues survive validation and measure token usage. I don't yet know whether simplifying the skills would save tokens without losing useful findings.

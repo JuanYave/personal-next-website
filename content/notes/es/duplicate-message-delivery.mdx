@@ -1,0 +1,24 @@
+---
+title: "¿Qué pasa cuando un mensaje se procesa dos veces?"
+summary: "El momento más revelador para detener un consumidor es justo después de confirmar la transacción y antes de confirmar la recepción del mensaje."
+timelineMonth: "2026-04"
+monthPart: "early"
+language: "es"
+tags: ["event-driven","architecture"]
+featured: false
+slug: "duplicate-message-delivery"
+---
+
+Imagina un consumidor que suma puntos de lealtad cuando se envía un pedido. Acredita los puntos, confirma la transacción y se detiene por una falla. El intermediario vuelve a entregar el mensaje. En ambos intentos llegó un evento perfectamente válido.
+
+## Dónde guardaría la constancia
+
+Para actualizar un saldo local, guardaría la constancia de procesamiento y el movimiento de puntos en la misma transacción. Una clave única por consumidor e identificador de evento permite reconocer el trabajo ya confirmado. Solo después confirmaría la recepción del mensaje.
+
+Cambiemos un detalle. El productor emite dos eventos con identificadores distintos para el mismo envío. La constancia deja pasar ambos. Si la regla permite un solo abono por envío, el registro de movimientos también debe hacer cumplir esa regla.
+
+## La prueba que revela la diferencia
+
+Entrega dos veces el mismo evento. Luego entrega otro evento que describa el mismo envío. Por último, despacha otro paquete del mismo pedido. Las primeras dos pruebas detectan abonos duplicados. La tercera detecta una clave de deduplicación demasiado amplia.
+
+Elegir entre el identificador del pedido y el del envío es una decisión de negocio. El intermediario de mensajes no puede tomarla por nosotros.

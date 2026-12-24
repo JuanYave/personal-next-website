@@ -1,0 +1,23 @@
+---
+title: "Idempotency after a lost response"
+summary: "Two identical requests can represent a retry or two perfectly legitimate purchases. Which one did the caller intend?"
+timelineMonth: "2026-01"
+language: "en"
+tags: ["apis","architecture"]
+featured: false
+slug: "idempotency-after-timeout"
+---
+
+Suppose I order two copies of a book. The bookstore creates order 41, but my connection drops. I click again. Tomorrow I might deliberately buy the same two books for someone else. A hash of the shopping cart can't distinguish those intentions.
+
+## Give the operation an identity
+
+I'd generate a key when the customer confirms the purchase and reuse it for retries of that purchase. A new purchase gets a new key. On the server I'd scope the key to the customer and operation, and keep enough of the original request to detect conflicting reuse.
+
+For an order stored in one database, I'd commit the key and order together under a uniqueness constraint. Two simultaneous attempts must contend for the same key. A check followed by an unguarded insert leaves both free to proceed.
+
+## The test I care about
+
+Drop the response immediately after commit. Retry with the same key and expect order 41. Change the quantity under that key and expect a conflict. Then submit the original quantity with a fresh key and expect another order.
+
+That test covers the database write. A separate payment provider needs its own retry agreement. I'd also document how long the store remembers a key so a client knows when to reconcile instead of retrying.
