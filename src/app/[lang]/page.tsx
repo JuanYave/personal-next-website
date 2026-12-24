@@ -40,8 +40,8 @@ export default async function Home({ params }: PageProps) {
         ? "Desarrollo servidores MCP que conectan asistentes de IA con herramientas y datos de backend."
         : "I build MCP servers that connect AI assistants to backend tools and data.",
       reading: {
-        href: base + "/blog/notes/mcp-events",
-        label: es ? "Leer la nota sobre MCP Events" : "Read my MCP Events note",
+        href: base + "/blog/case-studies/slack-events-to-api-and-mcp",
+        label: es ? "Cómo creé un servidor MCP sobre una API" : "How I built an MCP server on top of an API",
       },
     },
     {
