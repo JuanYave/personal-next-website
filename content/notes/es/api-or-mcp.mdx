@@ -1,0 +1,32 @@
+---
+title: "¿Cuándo basta con una API y cuándo conviene añadir MCP?"
+summary: "Una tarea programada y un asistente de programación necesitan consultar una importación fallida. Les daría dos formas de preguntarle al mismo backend."
+timelineMonth: "2026-10"
+monthPart: "late"
+language: "es"
+tags: ["apis", "mcp", "architecture"]
+featured: false
+slug: "api-or-mcp"
+---
+
+En septiembre desarrollé una API para que una aplicación externa pudiera iniciar acciones que antes comenzaban en Slack. En octubre [creé un servidor MCP sobre esa API](/es/blog/case-studies/slack-events-to-api-and-mcp). El segundo encargo me dejó una pregunta que hoy me haría antes de añadir otra interfaz: **¿quién decide qué operación invocar?**
+
+## Cuando el cliente ya conoce los pasos
+
+Imaginemos una tarea nocturna que consulta el estado de la importación 42. Conoce el identificador, el endpoint y qué hacer con cada estado. Haría que llamara directamente a `GET /imports/42`. Puedo probar cómo responde si se agota el tiempo de espera o falla la importación sin introducir un paso para elegir una herramienta.
+
+Tomaría la misma decisión si un modelo de IA redactara el resumen al final de la tarea. La aplicación sigue decidiendo qué datos consultar.
+
+## Cuando varios asistentes necesitan la misma herramienta
+
+Ahora imaginemos que alguien pregunta: «¿Por qué falló ayer la importación de clientes?». Sabe la fecha y qué datos se importaron, pero desconoce el identificador.
+
+Podría crear una función para un asistente que busque la ejecución y consulte sus errores. Si quisiera que varios clientes compatibles pudieran descubrir e invocar esa misma función, consideraría exponerla como herramienta MCP. La [documentación de arquitectura de Model Context Protocol](https://modelcontextprotocol.io/docs/learn/architecture) explica cómo los clientes enumeran las herramientas, consultan sus parámetros y las invocan.
+
+Empezaría con una herramienta de solo lectura como `diagnose_import`. Podría recibir el conjunto de datos y una fecha. Si encuentra dos ejecuciones, debería devolver ambas opciones para que el usuario aclare cuál le interesa. Elegir la más reciente sin preguntar podría dar una explicación impecable de la falla equivocada.
+
+## Dónde pondría el límite
+
+«¿Por qué falló?» y «Vuelve a ejecutarla» son solicitudes distintas. Mantendría el reintento como una operación separada. El backend tendría que comprobar los permisos y [gestionar las solicitudes duplicadas](/es/blog/notes/idempotency-after-timeout) sin importar por dónde llegara la llamada.
+
+Para decidir si añadir MCP, me preguntaría si compartir una herramienta entre varios clientes ahorra suficiente trabajo de integración como para justificar el mantenimiento de otra interfaz. Para un solo flujo predecible, conservaría la llamada directa a la API.
