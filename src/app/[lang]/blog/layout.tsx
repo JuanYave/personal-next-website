@@ -13,7 +13,8 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
         <Link href={`/${language}/blog/case-studies`}>{es ? "Casos de estudio" : "Case studies"}</Link>
         <Link href={`/${language}/blog/notes`}>{es ? "Notas" : "Notes"}</Link>
         <Link href={`/${language}/blog/now`}>{es ? "Ahora" : "Now"}</Link>
-        <Link href={`/${language}`} className="ml-auto">{es ? "Currículum" : "Resume"}</Link>
+        <Link href={`/${language}`} className="ml-auto">{es ? "Inicio" : "Home"}</Link>
+        <Link href={`/${language}/resume`}>{es ? "Currículum" : "Resume"}</Link>
         <LanguageToggle />
       </nav>
       <main>{children}</main>

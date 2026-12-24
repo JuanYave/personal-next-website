@@ -1,0 +1,51 @@
+---
+title: "Redesigning my site with Codex: the build passed, the preview broke"
+summary: "I delegated a bilingual Next.js redesign to Codex. A missing stylesheet and a test that counted the wrong links changed how I checked the work."
+publishedAt: "2026-12-23"
+language: "en"
+tags: ["ai", "workflow", "debugging"]
+featured: true
+slug: "redesigning-my-site-with-codex"
+---
+
+I opened the Spanish preview and saw a page with no styling. Reloading didn't help. Then I noticed something more useful: the three featured case studies went straight into the footer. Where was the contact section I'd just asked for?
+
+A CSS failure could explain the appearance. It didn't explain why the page still read like an earlier draft.
+
+## What I handed to Codex
+
+My personal site had grown around my résumé. I wanted a [landing page](/en) that showed how my work in AI engineering builds on APIs and distributed systems, a separate [full résumé](/en/resume), and the existing blog. I wanted to keep the articles, language switching and old links. I asked Codex to implement and verify the changes locally. I kept publication separate.
+
+The first useful finding came before any design work. The working tree was clean, but the checked-out branch predated the bilingual blog. Codex found the articles on the main branch and started a new local branch from there. A perfectly good redesign of the original checkout would have left out the very work I wanted visitors to read.
+
+## The decisions I kept
+
+I reviewed the copy alongside the layout. An early description of applied AI focused on a [Finance prototype](/en/blog/case-studies/reviewing-ai-transaction-tags). It was accurate, but it made a five-day project stand in for my daily practice.
+
+I kept the prototype as a case study. In the skills overview, I described how I choose models and agent skills and split implementation, review and requirements checks across agents. I also made a distinction that mattered to me: I build MCP servers, and I write about MCP Events. The research note supports the capability. It doesn't describe the full extent of my work.
+
+That gave me a useful editing question for both languages: **Am I describing a skill, or just the last project where I used it?**
+
+## Following the broken preview
+
+When I reported the missing styles and content, Codex checked the responses from the address I had open. The server was still serving earlier HTML. One stylesheet returned HTTP 200. The other returned HTTP 500.
+
+The old server was pointing the browser to a stylesheet from an earlier build. Restarting the preview against the completed build brought back the current HTML and both stylesheets. For later changes, Codex built a separate copy of the site before switching the preview to it.
+
+I checked the English desktop view and a narrow Spanish view myself. I followed the English résumé link and opened a Spanish case study. Those clicks answered a question the build couldn't: could I actually reach the work I'd put on the page?
+
+## When a passing requirement broke a test
+
+Later I asked for a related article under each item in “What I build.” Two of the new links pointed to case studies. A local check expected exactly three case-study links on the landing page. It now found five.
+
+The three featured cards were still there. The check had counted every link with a matching URL, including the two new reading suggestions.
+
+We narrowed the count to the featured section and checked the reading links separately. That preserved both requirements: three featured cards and a working article link for each capability in each language.
+
+## What I’ll ask for next time
+
+In my [note on agent-driven development](/en/blog/notes/agent-driven-development), I wrote about giving one agent the job of comparing an implementation with the original requirements. This project gave me a better brief for that reviewer.
+
+I’d give it a short journey to follow. Open the running Spanish site on a phone-sized screen. Find the MCP article, switch to English and confirm it’s the same article. Follow an old résumé link and check where it lands. If a test fails, show me which part of that journey failed.
+
+That last question would have caught the difference between a broken preview and a perfectly good page with two more links.

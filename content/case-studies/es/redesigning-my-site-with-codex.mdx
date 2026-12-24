@@ -1,0 +1,51 @@
+---
+title: "Rediseñé mi sitio con Codex: la compilación pasó, la vista previa falló"
+summary: "Le encargué a Codex el rediseño de mi sitio bilingüe en Next.js. Una hoja de estilos que no cargaba y una prueba que contaba enlaces de más cambiaron mi forma de revisar el trabajo."
+publishedAt: "2026-12-23"
+language: "es"
+tags: ["ai", "workflow", "debugging"]
+featured: true
+slug: "redesigning-my-site-with-codex"
+---
+
+Abrí la vista previa en español y apareció una página sin estilos. Volví a cargarla y seguía igual. Entonces me fijé en un detalle que resultó más útil: después de los tres casos destacados venía directamente el pie de página. ¿Dónde estaba la sección de contacto que acababa de pedir?
+
+Una falla en el CSS podía explicar el aspecto de la página. Quedaba por entender por qué el contenido seguía siendo el de una versión anterior.
+
+## Qué le encargué a Codex
+
+Mi sitio personal había crecido alrededor de mi currículum. Quería que la [página de inicio](/es) mostrara cómo mi experiencia con APIs y sistemas distribuidos me llevó a la ingeniería de IA. El [currículum completo](/es/resume) tendría su propia página. Había que conservar el blog, los artículos, el cambio de idioma y los enlaces anteriores. Le pedí a Codex que implementara y verificara los cambios en local. Dejé la publicación para otro momento.
+
+El primer hallazgo llegó antes de empezar a diseñar. No había cambios locales pendientes, pero la rama activa era anterior al blog bilingüe. Codex encontró los artículos en la rama principal y creó una rama local a partir de ella. Si hubiéramos rediseñado el sitio desde la rama original, habríamos dejado fuera justo el trabajo que quería que la gente leyera.
+
+## Qué decisiones tomé yo
+
+Revisé los textos junto con el diseño. Una primera descripción de mi trabajo en IA aplicada se centraba en un [prototipo para Finanzas](/es/blog/case-studies/reviewing-ai-transaction-tags). Era correcta, pero un proyecto de cinco días terminaba representando todo lo que hago a diario.
+
+Conservé el prototipo como caso de estudio. En el resumen de habilidades expliqué cómo elijo modelos y habilidades de agentes y cómo reparto la implementación, la revisión y la verificación de requisitos entre distintos agentes. También quise aclarar algo importante para mí: desarrollo servidores MCP y escribo sobre MCP Events. La nota de investigación ilustra una parte de esa experiencia.
+
+De ahí salió una pregunta que me sirvió para revisar ambos idiomas: **¿Estoy describiendo una habilidad o solo el último proyecto en el que la usé?**
+
+## Cómo rastreamos la falla de la vista previa
+
+Cuando avisé que faltaban estilos y contenido, Codex revisó las respuestas de la dirección que yo tenía abierta. El servidor seguía entregando el HTML anterior. Una hoja de estilos respondía con HTTP 200 y la otra con HTTP 500.
+
+El HTML que entregaba el servidor hacía referencia a una hoja de estilos de una compilación anterior. Al reiniciar la vista previa con la nueva compilación, aparecieron el contenido actualizado y ambas hojas de estilos. Para los cambios posteriores, Codex compiló una copia del sitio por separado antes de cambiar la versión que mostraba la vista previa.
+
+Yo revisé la versión en inglés en una pantalla de escritorio y la de español en una ventana estrecha. Seguí el enlace al currículum en inglés y abrí un caso de estudio en español. Esos clics respondieron una pregunta que la compilación dejaba abierta: ¿podía llegar al trabajo que acababa de poner en la página?
+
+## Cuando cumplir un requisito hizo fallar una prueba
+
+Más adelante pedí un artículo relacionado para cada elemento de «Qué desarrollo». Dos de los enlaces nuevos llevaban a casos de estudio. Una prueba local esperaba encontrar exactamente tres enlaces a casos de estudio en la página de inicio. Ahora encontraba cinco.
+
+Las tres tarjetas destacadas seguían ahí. La prueba contaba todos los enlaces cuya URL coincidía con el patrón, incluidas las dos lecturas recomendadas.
+
+Limitamos el conteo a la sección de casos destacados y verificamos los enlaces de lectura por separado. Así pudimos comprobar ambos requisitos: tres tarjetas destacadas y un artículo accesible por cada habilidad en cada idioma.
+
+## Qué pediría la próxima vez
+
+En mi [nota sobre desarrollo con agentes](/es/blog/notes/agent-driven-development) escribí sobre la idea de encargarle a un agente que compare la implementación con los requisitos originales. Este proyecto me ayudó a precisar qué le pediría a ese agente.
+
+Le daría un recorrido concreto. Abre el sitio en español con el ancho de pantalla de un teléfono. Busca el artículo de MCP, cambia a inglés y comprueba que sigues en el mismo artículo. Abre un enlace antiguo al currículum y revisa a dónde te lleva. Si falla una prueba, muéstrame en qué paso del recorrido surgió el problema.
+
+Esa última pregunta me habría ayudado a distinguir entre una vista previa rota y una página que funcionaba bien y tenía dos enlaces más.
