@@ -51,8 +51,8 @@ export default async function Home({ params }: PageProps) {
         ? "Diseño APIs con contratos claros para que las aplicaciones puedan evolucionar sin romper sus integraciones."
         : "I design APIs with clear contracts so applications can evolve without breaking existing integrations.",
       reading: {
-        href: base + "/blog/notes/backend-systems-age-through-interfaces",
-        label: es ? "Cómo envejecen los contratos de las APIs" : "How API contracts age",
+        href: base + "/blog/notes/api-or-mcp",
+        label: es ? "¿Cuándo basta con una API y cuándo añadir MCP?" : "When is an API enough, and when should I add MCP?",
       },
     },
     {
